@@ -100,6 +100,8 @@ test('Runtime: lips move while talking, then settle on the expression', () => {
   f.advance('WAVE', 1.5)
   assert.ok(f.mesh.morphTargetInfluences[5] < .05 && f.mesh.morphTargetInfluences[6] < .05, 'talking stops')
   assert.ok(f.mesh.morphTargetInfluences[7] > .4, 'wave ends on a smile')
+  f.advance('HAPPY', .5, false)
+  assert.ok(f.mesh.morphTargetInfluences[5] + f.mesh.morphTargetInfluences[6] + f.mesh.morphTargetInfluences[7] < .003, 'paused: mouth closed')
   f.runtime.dispose()
 })
 

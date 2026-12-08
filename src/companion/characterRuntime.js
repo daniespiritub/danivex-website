@@ -139,9 +139,17 @@ export function createCharacterRuntime(gltf, asset) {
         for (const name of mouthNames) targets[name] = 0
         const syllable = Math.floor((talking ? elapsed : since) / .11)
         const shape = visemes[(syllable * 5 + 3) % visemes.length]
-        if (shape) targets[shape] = .65 + .35 * ((syllable * 7) % 3) / 2
+        if (shape) targets[shape] = .5 + .3 * ((syllable * 7) % 3) / 2
       }
-      if (motion) {
+      if (!motion) {
+        // Paused / reduced motion: never freeze mid-word with the mouth open.
+        for (const mesh of face) {
+          for (const name of mouthNames) {
+            const index = mesh.morphTargetDictionary[name]
+            if (index !== undefined && mesh.morphTargetInfluences[index] > .001) mesh.morphTargetInfluences[index] = 0
+          }
+        }
+      } else {
         for (const mesh of face) {
           for (const [name, target] of Object.entries(targets)) {
             const index = mesh.morphTargetDictionary[name]
