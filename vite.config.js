@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { PRERENDER_ROUTES, SITE } from './src/data/seo-meta.js'
+import { PRERENDER_ROUTES, SEO, SITE } from './src/data/seo-meta.js'
 import { privacySections } from './src/data/privacy.js'
 import { devApi } from './scripts/dev-api.mjs'
 
@@ -21,6 +21,17 @@ function replaceTag(html, matcher, replacement) {
   return matcher.test(html) ? html.replace(matcher, replacement) : html
 }
 
+// JSON-LD por vista (datos estructurados para Google). Se inserta como bloque de
+// datos (no ejecutable), asi que no choca con la CSP script-src 'self'.
+const LD_TAG = /<script type="application\/ld\+json" id="ld-json">[\s\S]*?<\/script>\s*/i
+function withJsonLd(html, jsonLd) {
+  const clean = html.replace(LD_TAG, '')
+  if (!jsonLd) return clean
+  const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+  return clean.replace('</head>', `<script type="application/ld+json" id="ld-json">${json}</script>
+</head>`)
+}
+
 // Toma el index.html compilado (head de marca / home) y devuelve una variante
 // con el <head> reescrito para `meta`. Conserva todo lo demas (assets, favicon,
 // theme-color, scripts), asi la SPA sigue cargando e hidratando igual.
@@ -37,7 +48,7 @@ function withRouteMeta(html, meta) {
     [/<meta[^>]*\bproperty=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${url}">`],
     [/<meta[^>]*\bname=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${t}">`],
     [/<meta[^>]*\bname=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${d}">`],
-  ].reduce((acc, [m, r]) => replaceTag(acc, m, r), html)
+  ].reduce((acc, [m, r]) => replaceTag(acc, m, r), withJsonLd(html, meta.jsonLd))
 }
 
 // Plugin: tras el build, genera un HTML estatico por cada ruta conocida con su
@@ -52,6 +63,8 @@ function prerenderRoutes() {
       outDir = resolve(config.root, config.build.outDir)
     },
     buildEnd(error) { failed = Boolean(error) },
+    // La home es el propio index.html: recibe su JSON-LD aqui.
+    transformIndexHtml(html) { return withJsonLd(html, SEO.home.jsonLd) },
     closeBundle() {
       if (failed) return
       const indexHtml = readFileSync(resolve(outDir, 'index.html'), 'utf8')

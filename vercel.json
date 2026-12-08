@@ -3,20 +3,53 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://www.freefiremania.com.br https://freefirejornal.com https://dl.dir.freefiremobile.com; connect-src 'self' blob:; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://www.freefiremania.com.br https://freefirejornal.com https://dl.dir.freefiremobile.com; connect-src 'self' blob:; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+        }
       ]
     },
     {
       "source": "/account/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "private, no-store" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     },
     {
       "source": "/admin/:path*",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "private, no-store" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
     },
     {
       "source": "/sw.js",
@@ -40,7 +73,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.danivex.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.danivex.com"
+        }
+      ],
       "destination": "https://danivex.com/:path*",
       "permanent": true
     },
@@ -53,19 +91,59 @@
       "source": "/prime-scanner",
       "destination": "/player-scanner",
       "permanent": true
+    },
+    {
+      "source": "/mobilador",
+      "destination": "/daid",
+      "permanent": true
+    },
+    {
+      "source": "/danivex-mobilador",
+      "destination": "/daid",
+      "permanent": true
     }
   ],
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/privacy/", "destination": "/privacy.html" },
-    { "source": "/account", "destination": "/account.html" },
-    { "source": "/account/:path*", "destination": "/account.html" },
-    { "source": "/signin", "destination": "/account.html" },
-    { "source": "/register", "destination": "/account.html" },
-    { "source": "/reset-password", "destination": "/account.html" },
-    { "source": "/auth/confirm", "destination": "/account.html" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin/:path*", "destination": "/admin.html" },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/account/:path*",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/signin",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/auth/confirm",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin.html"
+    },
     {
       "source": "/player-scanner",
       "destination": "/player-scanner.html"
@@ -85,6 +163,30 @@
     {
       "source": "/root-redmagic-11-pro/",
       "destination": "/root-redmagic-11-pro.html"
+    },
+    {
+      "source": "/daid",
+      "destination": "/daid.html"
+    },
+    {
+      "source": "/daid/",
+      "destination": "/daid.html"
+    },
+    {
+      "source": "/root-redmagic",
+      "destination": "/root-redmagic.html"
+    },
+    {
+      "source": "/root-redmagic/",
+      "destination": "/root-redmagic.html"
+    },
+    {
+      "source": "/root-redmagic-10s-pro",
+      "destination": "/root-redmagic-10s-pro.html"
+    },
+    {
+      "source": "/root-redmagic-10s-pro/",
+      "destination": "/root-redmagic-10s-pro.html"
     }
   ],
   "functions": {
