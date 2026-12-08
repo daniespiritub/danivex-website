@@ -3,6 +3,18 @@ import SiteNav from '../components/SiteNav.jsx'
 import '../styles/redmagic-root.css'
 import { socialLinks } from '../data/ecosystem.js'
 import { samsungRootFaq } from '../data/samsung-root-faq.js'
+import oemUnlocked from '../assets/samsung-guide/s21-oem-unlocked.webp'
+import softwareInfo from '../assets/samsung-guide/s21-software-info.webp'
+
+// Captura real del telefono (no mockups), angosta porque es una pantalla vertical.
+function Shot({ src, alt, caption }) {
+  return (
+    <figure className="rm-shot phone">
+      <a href={src} target="_blank" rel="noopener" title="Ver en tamaño completo"><img src={src} alt={alt} width="720" loading="lazy" decoding="async" /></a>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  )
+}
 
 // Bloque de comandos con boton de copiar (mismo patron que las guias RedMagic).
 function Term({ label, children, copy }) {
@@ -116,6 +128,11 @@ export default function RootSamsung() {
             <div className="rm-stat"><b>1-2h</b><span>tiempo estimado</span></div>
             <div className="rm-stat"><b>0x1</b><span>Knox, para siempre</span></div>
           </div>
+
+          <figure className="rm-hero-shot">
+            <a href={oemUnlocked} target="_blank" rel="noopener" title="Ver en tamaño completo"><img src={oemUnlocked} alt="Opciones de desarrollador de un Galaxy S21 mostrando Desbloqueo para OEM: El cargador de arranque ya está desbloqueado" width="720" /></a>
+            <figcaption>Captura real de un Galaxy S21 con el bootloader desbloqueado — no es una recreación.</figcaption>
+          </figure>
         </section>
 
         <div className="rm-toc">
@@ -155,7 +172,8 @@ export default function RootSamsung() {
 
         <section className="rm-phase" id="compatible">
           <div className="rm-phase-head"><span className="rm-phase-num">01</span><div><h2>¿Tu Samsung se puede rootear?</h2><p className="sub">Compruébalo antes de borrar nada</p></div></div>
-          <p>Mira tu modelo en <strong>Ajustes → Acerca del teléfono</strong> y tu versión en <strong>Información de software → Versión de One UI</strong>.</p>
+          <p>Mira tu modelo en <strong>Ajustes → Acerca del teléfono</strong> y tu versión en <strong>Acerca del teléfono → Información de software → Versión de One UI</strong>.</p>
+          <Shot src={softwareInfo} alt="Información de software de un Galaxy S21: Versión de One UI 7.0, Android 15 y número de compilación AP3A.240905.015.A2.G991BXXSGHYH1" caption="Información de software de un S21 real: One UI 7.0, así que todavía se puede." />
           <UnlockCheck />
           <div className="rm-snagfix">
             <div className="line" />
@@ -182,8 +200,8 @@ export default function RootSamsung() {
           <div className="rm-phase-head"><span className="rm-phase-num">03</span><div><h2>Activar Desbloqueo OEM</h2><p className="sub">El interruptor que decide todo</p></div></div>
           <p>Ve a <strong>Ajustes → Acerca del teléfono → Información de software</strong> y toca 7 veces <strong>Número de compilación</strong> hasta que diga que el modo desarrollador está activado. Luego entra a <strong>Ajustes → Opciones de desarrollador</strong> y activa:</p>
           <ul>
-            <li><strong>Desbloqueo OEM</strong> (OEM unlocking).</li>
-            <li><strong>Depuración USB</strong>: al conectar el cable, acepta el aviso en el teléfono y marca &quot;Permitir siempre desde esta computadora&quot;.</li>
+            <li><strong>Desbloqueo para OEM</strong> (OEM unlocking).</li>
+            <li><strong>Depuración por USB</strong>: al conectar el cable, acepta el aviso en el teléfono y marca &quot;Permitir siempre desde esta computadora&quot;.</li>
           </ul>
           <div className="rm-callout">
             <span className="tag">Si no aparece Desbloqueo OEM</span>
@@ -207,7 +225,7 @@ export default function RootSamsung() {
             <div className="rm-substep">
               <div className="rm-substep-head"><span className="rm-substep-num">4.3</span><span className="rm-substep-title">Configurar con internet y comprobar</span></div>
               <p>Pasa la configuración inicial rápido, pero <strong>conéctate a Wi-Fi</strong> durante la configuración: es lo que libera el bootloader para aceptar archivos no oficiales. Después vuelve a activar las Opciones de desarrollador.</p>
-              <div className="rm-expect"><b>Lo esperado</b><span>Desbloqueo OEM aparece activado y en gris, con el texto de que el bootloader ya está desbloqueado.</span></div>
+              <div className="rm-expect"><b>Lo esperado</b><span>Desbloqueo para OEM aparece activado y en gris, con el texto &quot;El cargador de arranque ya está desbloqueado&quot;, como en la captura del inicio de esta guía.</span></div>
             </div>
           </div>
         </section>
@@ -215,7 +233,7 @@ export default function RootSamsung() {
         <section className="rm-phase" id="fase-firmware">
           <div className="rm-phase-head"><span className="rm-phase-num">05</span><div><h2>Bajar tu firmware exacto</h2><p className="sub">El mismo que ya tiene tu teléfono</p></div></div>
           <p>Mira tu <strong>Número de compilación</strong> en Ajustes → Acerca del teléfono → Información de software. Por ejemplo, en <code className="mono">G991BXXSGHYH1</code> el modelo es SM-G991B y la versión es la que tienes instalada.</p>
-          <p>Abre <strong>Bifrost</strong>, escribe tu <strong>modelo</strong> (SM-G991B), tu <strong>región/CSC</strong> (la ves en Ajustes → Acerca del teléfono → Información de software → Código de proveedor de servicios) y tu <strong>número de serie o IMEI</strong> si lo pide. Bifrost baja la última versión disponible para tu región, como un .zip con cinco archivos: <code className="mono">AP</code>, <code className="mono">BL</code>, <code className="mono">CP</code>, <code className="mono">CSC</code> y <code className="mono">HOME_CSC</code>.</p>
+          <p>Abre <strong>Bifrost</strong>, escribe tu <strong>modelo</strong> (SM-G991B), tu <strong>región/CSC</strong> (las tres letras de &quot;Versión de software del proveedor de servicio&quot;, en la misma pantalla de Información de software; en el S21 de la captura es <code className="mono">PEO</code>) y tu <strong>número de serie o IMEI</strong> si lo pide. Bifrost baja la última versión disponible para tu región, como un .zip con cinco archivos: <code className="mono">AP</code>, <code className="mono">BL</code>, <code className="mono">CP</code>, <code className="mono">CSC</code> y <code className="mono">HOME_CSC</code>.</p>
           <div className="rm-snagfix">
             <div className="line" />
             <div className="boxes">
@@ -338,8 +356,8 @@ export default function RootSamsung() {
         </section>
 
         <div className="rm-footer-note">
-          <span>Basada en el método oficial de Magisk para Samsung y en rooteos reales de Galaxy hechos por DaniVex. Compártela si le ahorra dinero a alguien.</span>
-          <code className="mono">Odin · Magisk · One UI 7 o anterior</code>
+          <span>Basada en el método oficial de Magisk para Samsung, con capturas reales de un Galaxy S21 rooteado por DaniVex. Compártela si le ahorra dinero a alguien.</span>
+          <code className="mono">SM-G991B · One UI 7 · Android 15</code>
         </div>
 
       </main>
