@@ -23,9 +23,14 @@ Python steps. Work files live outside the repo (`D:/DaniVexChibi/work`).
 10. `c5_cartoon.py`: the shipped clips in a classic cartoon style: natural rest pose
     (arms down), anticipation, overshoot, squash & stretch on the Root/Head bones,
     snappy timing and held poses. 16 clips, including `Intro` (pop-in) and `Curious`.
-11. `c4_export.py`: GLB with Draco geometry and WebP textures (reads `c5_cartoon.blend`).
+11. `c6_rebake.py`: re-bake the atlas from the concept with the painted mouth and brows
+    inpainted out (`concept_clean_dilated.png`).
+12. `c7_face_parts.py`: movable mouth (cavity + lip line: MouthOpen, MouthO, MouthWide, MouthE,
+    MouthFrown, MouthSmirk, MouthSmallO) and eyebrows (BrowUp, BrowSad, BrowAngry, BrowSkeptic).
+13. `c4_export.py`: GLB with Draco geometry and WebP textures (`CHIBI_BLEND` selects the source blend,
+    `c7_face.blend` for the shipped asset).
 
-`render_views.py`, `render_head.py`, `pose_test.py` and `lid_test.py` render review sheets.
+`render_views.py`, `render_head.py`, `pose_test.py`, `lid_test.py` and `face_test.py` render review sheets.
 
 ## Browser QA
 

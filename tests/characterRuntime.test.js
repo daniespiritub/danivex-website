@@ -15,9 +15,9 @@ function fixture() {
   eye.name = 'DEF-EyeL'
   head.add(eye)
   const geometry = new BoxGeometry(1, 2, 1)
-  geometry.morphAttributes.position = Array.from({ length: 6 }, () => new Float32BufferAttribute(geometry.attributes.position.array.slice(), 3))
+  geometry.morphAttributes.position = Array.from({ length: 10 }, () => new Float32BufferAttribute(geometry.attributes.position.array.slice(), 3))
   const mesh = new Mesh(geometry, new MeshStandardMaterial())
-  mesh.morphTargetDictionary = { Blink: 0, Smile: 1, Surprised: 2, Curious: 3, Sleepy: 4, Relaxed: 5 }
+  mesh.morphTargetDictionary = { Blink: 0, Smile: 1, Curious: 2, Sleepy: 3, Relaxed: 4, MouthOpen: 5, MouthO: 6, MouthWide: 7, BrowUp: 8, BrowSkeptic: 9 }
   scene.add(mesh)
   const driver = new Group()
   driver.name = 'AnimationProbe'
@@ -70,11 +70,12 @@ test('Runtime: bounded gaze, finite matrices, expressions and paused animation',
   f.advance('IDLE', 3, true, { x: 999, y: -999 })
   assert.ok(angle.angleTo(f.head.quaternion) < .001, 'gaze must not accumulate')
   f.advance('SURPRISED')
-  assert.ok(f.mesh.morphTargetInfluences[2] > .89)
+  assert.ok(f.mesh.morphTargetInfluences[6] > .89, 'surprised: round mouth')
+  assert.ok(f.mesh.morphTargetInfluences[8] > .89, 'surprised: brows up')
   f.advance('SLEEPY')
-  assert.ok(f.mesh.morphTargetInfluences[4] > .94)
+  assert.ok(f.mesh.morphTargetInfluences[3] > .94)
   f.advance('THINKING')
-  assert.ok(f.mesh.morphTargetInfluences[5] > .94)
+  assert.ok(f.mesh.morphTargetInfluences[9] > .6, 'thinking: one brow up')
   f.advance('IDLE', 2)
   const position = f.driver.position.clone()
   const morphs = f.mesh.morphTargetInfluences.slice()
@@ -83,6 +84,22 @@ test('Runtime: bounded gaze, finite matrices, expressions and paused animation',
   assert.deepEqual(f.mesh.morphTargetInfluences, morphs)
   f.runtime.root.updateMatrixWorld(true)
   f.runtime.root.traverse((object) => assert.ok(object.matrixWorld.elements.every(Number.isFinite)))
+  f.runtime.dispose()
+})
+
+test('Runtime: lips move while talking, then settle on the expression', () => {
+  const f = fixture()
+  f.advance('IDLE', 1)
+  const open = []
+  for (let i = 0; i < 70; i++) {
+    f.advance('WAVE', 1 / 60)
+    open.push(f.mesh.morphTargetInfluences[5] + f.mesh.morphTargetInfluences[6])
+  }
+  assert.ok(Math.max(...open) > .5, 'mouth opens while talking')
+  assert.ok(Math.max(...open) - Math.min(...open.slice(10)) > .3, 'mouth keeps changing while talking')
+  f.advance('WAVE', 1.5)
+  assert.ok(f.mesh.morphTargetInfluences[5] < .05 && f.mesh.morphTargetInfluences[6] < .05, 'talking stops')
+  assert.ok(f.mesh.morphTargetInfluences[7] > .4, 'wave ends on a smile')
   f.runtime.dispose()
 })
 

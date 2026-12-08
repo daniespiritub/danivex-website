@@ -19,7 +19,13 @@ Eyes are painted, so gaze uses the head bone only. Clips follow classic cartoon
 principles (anticipation, overshoot, squash & stretch, held poses) from a natural
 arms-down rest pose; `Intro` pops in and the machine follows it with `Wave`.
 The hero framing shows the whole character on the stage with headroom for jumps,
-and clip crossfades are 0.16 s to keep the timing snappy. Draco geometry and an embedded
+and clip crossfades are 0.16 s to keep the timing snappy.
+
+The face acts: the painted mouth and brows were removed from the atlas and replaced
+by movable parts. `characterRuntime.js` maps each action to an expression (`faces`)
+and moves the lips for `talkTime[action]` seconds while `DaniVexCompanion.jsx` shows a
+short line in a speech bubble (es/pt/en, decorative, `aria-hidden`). Eyebrow meshes
+draw over the fringe (`depthTest` off), the usual anime convention. Draco geometry and an embedded
 4096 WebP atlas keep the asset near 2 MB (about 70k triangles, 2 draw calls).
 
 ## Runtime Responsibilities

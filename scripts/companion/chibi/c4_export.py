@@ -7,7 +7,7 @@ bpy.ops.wm.open_mainfile(filepath=SRC)
 arm = bpy.data.objects['ChibiRig']
 arm.animation_data.action = bpy.data.actions['Idle']
 for o in bpy.context.scene.objects:
-    o.select_set(o.name in ('ChibiRig', 'Chibi', 'Lids'))
+    o.select_set(o.name == 'ChibiRig' or (o.type == 'MESH' and o.parent and o.parent.name == 'ChibiRig'))
 bpy.context.view_layer.objects.active = arm
 bpy.context.scene.frame_set(0)
 bpy.ops.export_scene.gltf(
