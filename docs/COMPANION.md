@@ -13,9 +13,13 @@ region colors, and the eyelids, skeleton and clips were made for DaniVex.
 ## Art Pipeline
 
 `scripts/companion/README.md` documents the Blender 5.2 scripts in
-`scripts/companion/chibi/`. The web asset has 21 bones, 14 named clips and an
+`scripts/companion/chibi/`. The web asset has 21 bones, 16 named clips and an
 eyelid mesh with five shape keys: Blink, Sleepy, Relaxed, Curious and Smile.
-Eyes are painted, so gaze uses the head bone only. Draco geometry and an embedded
+Eyes are painted, so gaze uses the head bone only. Clips follow classic cartoon
+principles (anticipation, overshoot, squash & stretch, held poses) from a natural
+arms-down rest pose; `Intro` pops in and the machine follows it with `Wave`.
+The hero framing shows the whole character on the stage with headroom for jumps,
+and clip crossfades are 0.16 s to keep the timing snappy. Draco geometry and an embedded
 4096 WebP atlas keep the asset near 2 MB (about 70k triangles, 2 draw calls).
 
 ## Runtime Responsibilities

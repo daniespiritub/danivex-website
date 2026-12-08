@@ -17,10 +17,13 @@ Python steps. Work files live outside the repo (`D:/DaniVexChibi/work`).
 5. `b4_apply_colors.py`: put colors and the front-projection blend on the high-res sculpt.
 6. `b5_lowpoly_bake.py`: decimate to 70k triangles, unwrap, bake a 4096 color atlas.
 7. `c1_rig.py`: 21-bone skeleton; heat weights computed on a voxel proxy, then transferred.
-8. `c2_anim.py`: the 14 Companion clips.
+8. `c2_anim.py`: first-pass clips (superseded by step 11).
 9. `c3_lids.py`: eyelid meshes fitted to the painted eyes, with Blink, Sleepy, Relaxed,
    Curious and Smile shape keys.
-10. `c4_export.py`: GLB with Draco geometry and WebP textures.
+10. `c5_cartoon.py`: the shipped clips in a classic cartoon style: natural rest pose
+    (arms down), anticipation, overshoot, squash & stretch on the Root/Head bones,
+    snappy timing and held poses. 16 clips, including `Intro` (pop-in) and `Curious`.
+11. `c4_export.py`: GLB with Draco geometry and WebP textures (reads `c5_cartoon.blend`).
 
 `render_views.py`, `render_head.py`, `pose_test.py` and `lid_test.py` render review sheets.
 
