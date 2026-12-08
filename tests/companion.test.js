@@ -70,16 +70,15 @@ test('Placement: blocked bottom corners dock instead of moving up over content',
   assert.equal(result.mode, 'dock')
 })
 
-test('Framing: hero crops the lower half; compact mode includes the entire character', () => {
+test('Framing: hero and compact modes both include the entire character', () => {
   for (const aspect of [.7, 1, 1.5]) {
     const portrait = getCompanionFraming('portrait', aspect)
     const full = getCompanionFraming('full', aspect)
-    assert.ok(portrait.centerY + portrait.bottom > 1.6)
-    assert.ok(portrait.centerY + portrait.top > 3.7)
+    assert.ok(portrait.centerY + portrait.bottom < 0)
+    assert.ok(portrait.centerY + portrait.top > 4.0, 'headroom for jumps')
     assert.ok(full.centerY + full.bottom < 0)
     assert.ok(full.centerY + full.top > 3.7)
     assert.equal(portrait.right, -portrait.left)
-    assert.ok(portrait.top < full.top)
   }
   assert.deepEqual(getCompanionFraming('unknown', NaN), getCompanionFraming('full'))
 })

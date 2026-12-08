@@ -1,7 +1,9 @@
 """Export the rigged, animated chibi as a compressed GLB for the website."""
 import bpy, sys
 out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'D:/DaniVexChibi/work/DaniVexChibi.glb'
-bpy.ops.wm.open_mainfile(filepath='D:/DaniVexChibi/work/c3_lids.blend')
+import os
+SRC = os.environ.get('CHIBI_BLEND', 'D:/DaniVexChibi/work/c5_cartoon.blend')
+bpy.ops.wm.open_mainfile(filepath=SRC)
 arm = bpy.data.objects['ChibiRig']
 arm.animation_data.action = bpy.data.actions['Idle']
 for o in bpy.context.scene.objects:

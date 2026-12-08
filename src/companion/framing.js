@@ -1,5 +1,6 @@
 const profiles = {
-  portrait: { centerX: .15, centerY: 2.95, span: 2.6 },
+  // Hero: the whole chibi on the stage, with headroom for jumps and stretches.
+  portrait: { centerX: 0, centerY: 1.98, span: 4.15 },
   full: { centerX: 0, centerY: 1.9, span: 4.25 },
 }
 

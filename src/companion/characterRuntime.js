@@ -72,10 +72,10 @@ export function createCharacterRuntime(gltf, asset) {
       if (clip && (motion || !playing)) {
         const next = mixer.clipAction(clip)
         if (next !== playing || currentAction !== action) {
-          if (next !== playing) playing?.fadeOut(.28)
+          if (next !== playing) playing?.fadeOut(.16)
           next.reset().setLoop(looping.has(action) ? LoopRepeat : LoopOnce, Infinity)
           next.clampWhenFinished = true
-          next.fadeIn(playing ? .28 : 0).play()
+          next.fadeIn(playing ? .16 : 0).play()
           playing = next
           currentAction = action
         }
