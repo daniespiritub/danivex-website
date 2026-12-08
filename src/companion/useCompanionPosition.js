@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { canAnimatePlacement, chooseCompanionPlacement } from './placement.js'
+import { canAnimatePlacement, chooseCompanionPlacement, chooseRoamingSpot } from './placement.js'
 
 function box(element) {
   if (!element) return null
@@ -7,15 +7,21 @@ function box(element) {
   return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }
 }
 
-const avoidSelector = '[data-companion-obstacle], .navbar, .scanner-nav, .visitor-counter, input, select, button, a, h1, h2, h3, p, [role="dialog"], .share-card-wrap'
+const avoidSelector = '[data-companion-obstacle], .navbar, .scanner-nav, .visitor-counter, input, select, button, a, h1, h2, h3, p, li, img, video, table, label, [role="dialog"], .share-card-wrap'
+// Preferred size first; smaller sizes fit narrow gutters next to dense tools.
+const ROAM_SIZES = [{ w: 150, h: 230 }, { w: 112, h: 172 }, { w: 88, h: 136 }]
+const ROAM = ROAM_SIZES[0]
+const ROAM_MIN_WIDTH = 900
 
-export function useCompanionPosition({ minimized, dispatch }) {
+export function useCompanionPosition({ minimized, dispatch, focus }) {
   const [placement, setPlacement] = useState({ mode: 'hidden', left: 0, top: 0, width: 0, height: 0 })
 
   useEffect(() => {
     let frame = 0
     let previous
     let activeSection = ''
+    let lastFocus = null
+    let sectionChanged = false
     let lastUpdate = 0
     let throttle
     const update = () => {
@@ -30,6 +36,7 @@ export function useCompanionPosition({ minimized, dispatch }) {
       }) || sections[0]
       if (section && activeSection !== section.dataset.companionSection) {
         activeSection = section.dataset.companionSection
+        sectionChanged = true
         dispatch({ type: 'SECTION', section: activeSection })
       }
       const editing = width < 800 && document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')
@@ -46,10 +53,36 @@ export function useCompanionPosition({ minimized, dispatch }) {
         preferredSide: section?.dataset.companionSide || 'right',
         hidden: Boolean(editing || keyboard || modal || section?.dataset.companionAllow === 'false'),
       })
-      const next = { ...candidate, framing: candidate.mode === 'hero' ? anchor?.dataset.companionFraming || 'full' : 'full' }
-      if (!previous || ['mode', 'left', 'top', 'width', 'height', 'framing'].some((key) => previous[key] !== next[key])) {
-        next.animate = canAnimatePlacement(previous, next, obstacles)
-        if (previous?.mode === 'floating' && next.mode === 'floating' && previous.side !== next.side) dispatch({ type: 'MOVE' })
+      let chosen = candidate
+      const focusNow = focus?.current
+      const focusChanged = focusNow && focusNow !== lastFocus
+      if (width >= ROAM_MIN_WIDTH && ['floating', 'dock'].includes(candidate.mode) && !minimized) {
+        // Go next to the text being read, else next to the current section title.
+        let target = null
+        if (focusChanged) {
+          const r = focusNow.element.getBoundingClientRect()
+          target = { x: r.right + ROAM.w / 2 + 12, y: r.top + r.height / 2 }
+        } else if (sectionChanged) {
+          const heading = section?.querySelector('h2, h1')?.getBoundingClientRect()
+          if (heading && heading.bottom > 80 && heading.top < height) target = { x: heading.right + ROAM.w / 2 + 16, y: heading.top + heading.height / 2 }
+        }
+        for (const size of ROAM_SIZES) {
+          const roam = chooseRoamingSpot({ width, height, obstacles, previous: previous?.mode === 'floating' ? previous : null,
+            target, size, keep: !target })
+          if (roam) { chosen = roam; break }
+        }
+      }
+      if (focusChanged) lastFocus = focusNow
+      sectionChanged = false
+      const next = { ...chosen, section: activeSection, framing: chosen.mode === 'hero' ? anchor?.dataset.companionFraming || 'full' : 'full' }
+      if (!previous || ['mode', 'left', 'top', 'width', 'height', 'framing', 'section'].some((key) => previous[key] !== next[key])) {
+        const roaming = width >= ROAM_MIN_WIDTH && previous?.mode === 'floating' && next.mode === 'floating'
+        next.animate = roaming || canAnimatePlacement(previous, next, obstacles)
+        const dx = previous ? next.left - previous.left : 0
+        const distance = previous ? Math.hypot(dx, next.top - previous.top) : 0
+        next.travelMs = Math.round(Math.min(1500, Math.max(360, distance * 1.15)))
+        next.facing = Math.abs(dx) > 40 ? Math.sign(dx) : 0
+        if (previous?.mode === 'floating' && next.mode === 'floating' && distance > 60) dispatch({ type: 'MOVE', ms: next.travelMs })
         previous = next
         setPlacement(next)
       }
@@ -73,8 +106,10 @@ export function useCompanionPosition({ minimized, dispatch }) {
     window.visualViewport?.addEventListener('resize', schedule)
     document.addEventListener('focusin', schedule)
     document.addEventListener('focusout', schedule)
+    window.addEventListener('danivex:companion-focus', schedule)
     schedule()
     return () => {
+      window.removeEventListener('danivex:companion-focus', schedule)
       cancelAnimationFrame(frame)
       clearTimeout(throttle)
       observer.disconnect()
@@ -86,7 +121,7 @@ export function useCompanionPosition({ minimized, dispatch }) {
       document.removeEventListener('focusin', schedule)
       document.removeEventListener('focusout', schedule)
     }
-  }, [minimized, dispatch])
+  }, [minimized, dispatch, focus])
 
   return placement
 }

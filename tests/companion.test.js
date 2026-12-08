@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { companionReducer, initialCompanionState } from '../src/companion/machine.js'
-import { canAnimatePlacement, chooseCompanionPlacement, intersects } from '../src/companion/placement.js'
+import { canAnimatePlacement, chooseCompanionPlacement, chooseRoamingSpot, intersects } from '../src/companion/placement.js'
 import { getCompanionFraming } from '../src/companion/framing.js'
 import { devices, createManualDevice, filterDevicesByPlatform, loadMassiveDeviceCatalog } from '../src/data/devices.js'
 import { calculateSensitivity } from '../src/utils/sensitivity.js'
@@ -103,6 +103,31 @@ test('Placement: never animate across content or from the hero into controls', (
   assert.equal(canAnimatePlacement(start, end, []), true)
   assert.equal(canAnimatePlacement(start, end, [rect(300, 90, 600, 400)]), false)
   assert.equal(canAnimatePlacement({ ...start, mode: 'hero' }, end, []), false)
+})
+
+test('Roaming: goes next to the target without covering text, keeps a safe spot', () => {
+  const size = { w: 150, h: 230 }
+  const heading = rect(100, 300, 500, 80)
+  const text = rect(100, 400, 700, 300)
+  const spot = chooseRoamingSpot({ width: 1440, height: 900, obstacles: [heading, text], size, target: { x: 700, y: 340 } })
+  assert.equal(spot.mode, 'floating')
+  assert.ok(!intersects(spot, heading) && !intersects(spot, text))
+  assert.ok(Math.abs(spot.left + 75 - 700) < 140, 'near the heading')
+  assert.deepEqual(chooseRoamingSpot({ width: 1440, height: 900, obstacles: [], size, previous: spot }), spot)
+  assert.equal(chooseRoamingSpot({ width: 1440, height: 900, obstacles: [rect(0, 0, 1440, 900)], size }), null)
+})
+
+test('Companion: travel lands with a hop, and presenting points to a side', () => {
+  let state = companionReducer(ready(), { type: 'FINISH', revision: 1 })
+  state = companionReducer(state, { type: 'FINISH', revision: state.revision })
+  state = companionReducer(state, { type: 'MOVE', ms: 900 })
+  assert.equal(state.action, 'MOVE_SIDE')
+  assert.equal(state.duration, 900)
+  state = companionReducer(state, { type: 'FINISH', revision: state.revision })
+  assert.equal(state.action, 'HOP')
+  assert.equal(state.duration, undefined)
+  assert.equal(companionReducer(state, { type: 'PRESENT', side: 'left' }).action, 'POINT_LEFT')
+  assert.equal(companionReducer(state, { type: 'PRESENT', side: 'right' }).action, 'POINT_RIGHT')
 })
 
 const profile = { years: 2, rootState: 'no-root', dpi: 480, fireButton: 52, fpsTarget: 'auto', gameVersion: 'ff', rankMode: 'de-ranked' }

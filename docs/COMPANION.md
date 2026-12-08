@@ -25,7 +25,19 @@ The face acts: the painted mouth and brows were removed from the atlas and repla
 by movable parts. `characterRuntime.js` maps each action to an expression (`faces`)
 and moves the lips for `talkTime[action]` seconds while `DaniVexCompanion.jsx` shows a
 short line in a speech bubble (es/pt/en, decorative, `aria-hidden`). Eyebrow meshes
-draw over the fringe (`depthTest` off), the usual anime convention. Draco geometry and an embedded
+draw over the fringe (`depthTest` off), the usual anime convention.
+
+## Guide mode
+
+`guide.js` holds the section summaries (es/pt/en), reaction lines, the readable-text
+selector and the Web Speech helper. On desktop (>= 900 px) the character roams:
+`chooseRoamingSpot` picks the free spot nearest to the active section title or to the
+text being read (150x230, then smaller sizes for narrow gutters), the root travels with a
+distance-based transition, the model turns toward the run (`facing`) and lands with `HOP`.
+Each section is summarized once; clicking text highlights it (`.companion-reading`), the
+character points at it and reads it aloud (only after a user gesture; a speaker button
+mutes it and the choice persists). Small screens skip automatic summaries. If the voice
+is missing or fails at once, the bubble stays up long enough to read. Draco geometry and an embedded
 4096 WebP atlas keep the asset near 2 MB (about 70k triangles, 2 draw calls).
 
 ## Runtime Responsibilities
