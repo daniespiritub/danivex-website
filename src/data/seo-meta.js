@@ -6,6 +6,7 @@
 */
 
 import { daidFaq } from './daid-faq.js'
+import { samsungRootFaq } from './samsung-root-faq.js'
 import { mobilador, socialLinks } from './ecosystem.js'
 
 export const SITE = 'https://danivex.com'
@@ -40,7 +41,7 @@ export const SEO = {
   home: {
     title: 'Sensibilidad Free Fire, Player Scanner y DAiD | DaniVex',
     description:
-      'Genera tu sensibilidad de Free Fire para tu celular, busca jugadores por UID, juega en PC con DAiD (antes Mobilador) y rootea tu RedMagic gratis.',
+      'Genera tu sensibilidad de Free Fire para tu celular, busca jugadores por UID, juega en PC con DAiD (antes Mobilador) y rootea tu RedMagic o Samsung gratis.',
     path: '/',
   },
   playerScanner: {
@@ -73,6 +74,12 @@ export const SEO = {
       'Guia completa y gratuita para desbloquear el bootloader y rootear un REDMAGIC 10S Pro (NX789J): driver correcto, modo EDL por ADB, desbloqueo y root con Magisk.',
     path: '/root-redmagic-10s-pro',
   },
+  samsungRoot: {
+    title: 'Root Samsung Galaxy con Magisk y Odin - Guía gratis paso a paso | DaniVex',
+    description:
+      'Cómo rootear un Samsung Galaxy gratis: comprueba si tu modelo se puede (One UI 8 y modelos de EE. UU. no), desbloquea el bootloader, parchea el firmware con Magisk y flashéalo con Odin.',
+    path: '/root-samsung',
+  },
   notFound: {
     title: 'Pagina no encontrada | DaniVex',
     description: 'La pagina que buscas no existe en DaniVex.',
@@ -100,6 +107,8 @@ SEO.daid.jsonLd = graph(
 SEO.redmagicRootIndex.jsonLd = guide(SEO.redmagicRootIndex, 'Root RedMagic')
 SEO.redmagicRoot.jsonLd = guide(SEO.redmagicRoot, 'Root RedMagic 11 Pro')
 SEO.redmagicRoot10sPro.jsonLd = guide(SEO.redmagicRoot10sPro, 'Root RedMagic 10S Pro')
+SEO.samsungRoot.jsonLd = guide(SEO.samsungRoot, 'Root Samsung')
+SEO.samsungRoot.jsonLd['@graph'].push({ '@type': 'FAQPage', mainEntity: samsungRootFaq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })
 
 // Rutas que se prerenderizan a HTML estatico propio en build (excluye home, que
 // ya es el index.html por defecto, y notFound, que no tiene URL fija).
@@ -112,5 +121,6 @@ export const PRERENDER_ROUTES = [
   { out: 'root-redmagic.html', meta: SEO.redmagicRootIndex },
   { out: 'root-redmagic-11-pro.html', meta: SEO.redmagicRoot },
   { out: 'root-redmagic-10s-pro.html', meta: SEO.redmagicRoot10sPro },
+  { out: 'root-samsung.html', meta: SEO.samsungRoot },
   { out: '404.html', meta: SEO.notFound },
 ]
