@@ -10,9 +10,9 @@ export const socialLinks = {
 // include size, publishedAt, sha256, requirements and changelogUrl.
 export const mobilador = {
   id: 'mobilador', name: 'DAiD', fullName: "Daniel's Artificial Intelligence Dimension", tagline: 'Beyond Reality',
-  version: '1.1.0', platform: 'Windows', architecture: '64 bits', size: '52 MB', engine: 'scrcpy 5.0.1',
-  downloadUrl: 'https://github.com/daniespiritub/daid/releases/download/v1.1.0/DAiD-Setup.exe',
-  releaseUrl: 'https://github.com/daniespiritub/daid/releases/tag/v1.1.0',
+  version: '1.1.1', platform: 'Windows', architecture: '64 bits', size: '52 MB', engine: 'scrcpy 5.0.1',
+  downloadUrl: 'https://github.com/daniespiritub/daid/releases/download/v1.1.1/DAiD-Setup.exe',
+  releaseUrl: 'https://github.com/daniespiritub/daid/releases/tag/v1.1.1',
   kofiUrl: 'https://ko-fi.com/s/bc137d7f4a',
 }
 
