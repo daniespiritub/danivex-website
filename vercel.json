@@ -187,6 +187,14 @@
     {
       "source": "/root-redmagic-10s-pro/",
       "destination": "/root-redmagic-10s-pro.html"
+    },
+    {
+      "source": "/root-samsung",
+      "destination": "/root-samsung.html"
+    },
+    {
+      "source": "/root-samsung/",
+      "destination": "/root-samsung.html"
     }
   ],
   "functions": {

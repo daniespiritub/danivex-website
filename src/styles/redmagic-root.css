@@ -159,3 +159,38 @@ code.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 .rm-model-card h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 6px; }
 .rm-model-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; max-width: none; }
 .rm-model-card .spec { margin-top: 12px; font-size: 0.76rem; color: var(--text-faint); }
+
+/* Guia Samsung: comprobador de compatibilidad y preguntas frecuentes. */
+.rm-check { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-panel); padding: 18px; margin: 18px 0; }
+.rm-check-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .rm-check-fields { grid-template-columns: 1fr; } }
+.rm-check label { display: flex; flex-direction: column; gap: 6px; }
+.rm-check label span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
+.rm-check input, .rm-check select {
+  font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface-sunken);
+  border: 1px solid var(--border-strong); border-radius: 8px; padding: 10px 12px; min-height: 44px;
+}
+.rm-check input { text-transform: uppercase; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.rm-check input::placeholder { color: var(--text-faint); }
+.rm-check input:focus-visible, .rm-check select:focus-visible { outline: 2px solid var(--accent2-strong); outline-offset: 1px; }
+.rm-check-result { margin-top: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); }
+.rm-check-result b { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 2px; }
+.rm-check-result p { margin: 0; font-size: 0.9rem; color: var(--text-muted); max-width: none; }
+.rm-check-result.yes { background: rgba(79, 174, 138, 0.1); border-color: rgba(79, 174, 138, 0.32); }
+.rm-check-result.yes b { color: var(--positive); }
+.rm-check-result.no { background: rgba(255, 113, 104, 0.08); border-color: rgba(255, 113, 104, 0.3); }
+.rm-check-result.no b { color: var(--danger); }
+.rm-check-result.maybe { background: rgba(231, 189, 104, 0.08); border-color: rgba(231, 189, 104, 0.3); }
+.rm-check-result.maybe b { color: var(--warning); }
+
+.rm-faq { display: grid; gap: 10px; margin-top: 18px; }
+.rm-faq details { border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); }
+.rm-faq summary { cursor: pointer; list-style: none; padding: 14px 44px 14px 16px; font-weight: 600; position: relative; color: var(--text); }
+.rm-faq summary::-webkit-details-marker { display: none; }
+.rm-faq summary::before, .rm-faq summary::after { content: ''; position: absolute; right: 18px; top: 50%; width: 12px; height: 2px; background: var(--accent-strong); transition: transform 200ms ease; }
+.rm-faq summary::after { transform: rotate(90deg); }
+.rm-faq details[open] summary::after { transform: rotate(0deg); }
+.rm-faq summary:focus-visible { outline: 2px solid var(--accent2-strong); outline-offset: -2px; }
+.rm-faq details p { margin: 0; padding: 0 16px 16px; font-size: 0.92rem; line-height: 1.7; max-width: none; }
+.rm-help-note a, .rm-phase p a { color: var(--accent2-strong); }
+@media (prefers-reduced-motion: reduce) { .rm-faq summary::after { transition: none; } }

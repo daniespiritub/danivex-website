@@ -32,7 +32,7 @@ export default function CommunitySection({ language }) {
       <footer className="site-footer" data-companion-section="footer">
         <div className="site-footer-brand"><img src={logo} alt="" width="28" height="28" /><span>{text.footerRights(new Date().getFullYear())}</span></div>
         <nav className="site-footer-links" aria-label={text.nav[0]}>
-          <a href="#inicio">{text.nav[0]}</a><a href="#sensibilidad">{text.nav[1]}</a><a href="/player-scanner">{text.primeScanner}</a><a href="/daid">DAiD</a><a href="/root-redmagic">Root RedMagic</a>
+          <a href="#inicio">{text.nav[0]}</a><a href="#sensibilidad">{text.nav[1]}</a><a href="/player-scanner">{text.primeScanner}</a><a href="/daid">DAiD</a><a href="/root-redmagic">Root RedMagic</a><a href="/root-samsung">Root Samsung</a>
           <a href="/companion/CREDITS.txt" target="_blank" rel="noreferrer">{language === 'en' ? '3D credits' : 'Créditos 3D'}</a>
           <a href="/privacy">{language === 'en' ? 'Privacy' : language === 'pt' ? 'Privacidade' : 'Privacidad'}</a>
         </nav>
