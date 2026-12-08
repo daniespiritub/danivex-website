@@ -13,9 +13,9 @@ export const SEO = {
   account: { title: 'Tu cuenta | DaniVex', description: 'Gestiona tus favoritos, configuraciones y preferencias de DaniVex.', path: '/account', noindex: true },
   admin: { title: 'Admin | DaniVex', description: 'Panel de administración de la plataforma DaniVex.', path: '/admin', noindex: true },
   home: {
-    title: 'DaniVex - Sensibilidad Free Fire, Player Scanner y Mobilador',
+    title: 'DaniVex - Sensibilidad Free Fire, Player Scanner y DAiD',
     description:
-      'Ajusta tu sensibilidad Free Fire, consulta jugadores por UID y conecta tu Android al PC con DaniVex Mobilador. Herramientas para gamers.',
+      'Ajusta tu sensibilidad Free Fire, consulta jugadores por UID y conecta tu Android al PC con DAiD. Herramientas para gamers.',
     path: '/',
   },
   playerScanner: {

@@ -36,6 +36,34 @@
 .release-version { display: grid; gap: 6px; font-size: 12px; margin-right: 12px; }
 .release-version span { color: var(--text-muted); font-size: 10px; }
 .release-version strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* DAiD (sucesor de DaniVex Mobilador) */
+.daid-section { position: relative; overflow: hidden; background: radial-gradient(120% 70% at 85% 0%, rgba(214,48,43,.16), transparent 60%), var(--surface-sunken); }
+.daid-section .product-heading img { border-radius: 12px; box-shadow: 0 10px 26px -12px rgba(255,70,90,.55); }
+.daid-title { display: grid; gap: 2px; }
+.daid-tagline { font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--text-muted); }
+.daid-wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; }
+.product-heading h2.daid-wordmark { font-size: 30px; line-height: 1.05; font-weight: 700; }
+.daid-wordmark-ai { color: var(--accent-strong); }
+.product-heading > span { display: inline-flex; gap: 6px; align-items: center; }
+.product-heading > span svg { font-size: 13px; }
+.daid-fullname { font-size: 11px; letter-spacing: .08em; color: var(--accent-strong); margin-bottom: 14px; }
+.mobilador-copy > p.daid-fullname { margin-top: 0; font-size: 11px; line-height: 1.4; }
+.daid-specs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.daid-specs li { font-size: 11px; font-weight: 600; color: var(--text); padding: 6px 11px; border-radius: var(--radius-pill); border: 1px solid var(--accent-line); background: var(--accent-soft); }
+.daid-section .mobilador-profiles { gap: 11px; }
+.daid-section .mobilador-profiles li { display: flex; gap: 10px; align-items: flex-start; padding-left: 0; line-height: 1.5; }
+.daid-section .mobilador-profiles li::before { content: none; }
+.daid-section .mobilador-profiles li svg { flex: none; margin-top: 2px; color: var(--accent-strong); font-size: 13px; }
+.daid-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.daid-screen img { border-radius: 10px; border: 1px solid var(--border-strong); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7), 0 0 0 1px rgba(255,70,90,.08), 0 20px 70px -30px rgba(214,48,43,.55); height: auto; }
+.release-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.release-links a:hover { color: var(--text); }
+.daid-install { margin-top: 34px; }
+.daid-install h3 { font-family: var(--font-display); font-size: 15px; font-weight: 500; }
+.daid-install ol { list-style: none; counter-reset: daid-step; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+.daid-install li { counter-increment: daid-step; position: relative; padding: 18px 18px 18px 56px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); font-size: 12px; line-height: 1.7; color: var(--text-muted); }
+.daid-install li::before { content: counter(daid-step); position: absolute; left: 18px; top: 18px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft-strong); color: var(--accent-strong); font-size: 12px; font-weight: 700; }
+.daid-credits { margin-top: 18px; font-size: 11px; line-height: 1.7; color: var(--text-muted); }
 .community-section { background: var(--surface-sunken); border-block: 1px solid var(--border); }
 .community-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 96px; align-items: center; }
 .community-inner .section-heading { display: block; margin: 0; }

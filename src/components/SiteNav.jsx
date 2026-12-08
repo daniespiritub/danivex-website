@@ -17,7 +17,7 @@ export default function SiteNav({ activeSection, language = 'es', onLanguage, sc
     { href: '/player-scanner', id: 'scanner', label: text.primeScanner },
     { href: '/root-redmagic', id: 'redmagic-root', label: 'Root RedMagic' },
     { href: `${prefix}#herramientas`, id: 'herramientas', label: 'Tools' },
-    { href: `${prefix}#mobilador`, id: 'mobilador', label: 'Mobilador' },
+    { href: `${prefix}#mobilador`, id: 'mobilador', label: 'DAiD' },
     { href: `${prefix}#comunidad`, id: 'comunidad', label: text.community },
   ]
   useEffect(() => {
