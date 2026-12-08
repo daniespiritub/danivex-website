@@ -89,10 +89,11 @@ export function createCharacterRuntime(gltf, asset) {
   let lookY = 0
   let disposed = false
   let actionStart = 0
+  let turn = 0
   let faceAction = null
   return {
     root,
-    update({ delta, action, pointer = { x: 0, y: 0 }, motion }) {
+    update({ delta, action, pointer = { x: 0, y: 0 }, motion, facing = 0, talking = false }) {
       if (disposed) return
       const dt = motion ? Math.min(Math.max(delta, 0), .1) : 0
       elapsed += dt
@@ -124,16 +125,19 @@ export function createCharacterRuntime(gltf, asset) {
         offset.copy(parentWorld).invert().multiply(yaw).multiply(pitch).multiply(parentWorld)
         bone.quaternion.premultiply(offset)
       }
+      // Turn toward the running direction, back to the viewer otherwise.
+      turn = MathUtils.damp(turn, action === 'MOVE_SIDE' ? MathUtils.clamp(facing, -1, 1) * 1.15 : 0, 9, dt)
+      root.rotation.y = asset.rotationY + turn
       if (action !== faceAction) { faceAction = action; actionStart = elapsed }
       const cycle = elapsed % 5.7
       const blink = cycle > 4.45 && cycle < 4.65 ? Math.sin((cycle - 4.45) / .2 * Math.PI) : 0
       const targets = Object.fromEntries(faceNames.map((name) => [name, 0]))
       Object.assign(targets, faces[action] || {})
       targets.Blink = action === 'SLEEPY' ? 0 : blink
-      const talking = elapsed - actionStart
-      if (talking < (talkTime[action] || 0)) {
+      const since = elapsed - actionStart
+      if (talking || since < (talkTime[action] || 0)) {
         for (const name of mouthNames) targets[name] = 0
-        const syllable = Math.floor(talking / .11)
+        const syllable = Math.floor((talking ? elapsed : since) / .11)
         const shape = visemes[(syllable * 5 + 3) % visemes.length]
         if (shape) targets[shape] = .65 + .35 * ((syllable * 7) % 3) / 2
       }

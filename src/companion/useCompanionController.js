@@ -5,7 +5,7 @@ import { actionDuration, companionReducer, initialCompanionState } from './machi
 function readPreferences() {
   try {
     const value = JSON.parse(localStorage.getItem('danivex:companion') || '{}')
-    return { paused: value?.paused === true, minimized: value?.minimized === true }
+    return { paused: value?.paused === true, minimized: value?.minimized === true, voice: value?.voice !== false }
   } catch { return {} }
 }
 
@@ -35,7 +35,7 @@ export function useCompanionController() {
 
   useEffect(() => {
     if (state.busy || !visible || preferences.paused) return undefined
-    const duration = actionDuration[state.action]
+    const duration = state.duration ?? actionDuration[state.action]
     if (!duration) return undefined
     const timer = window.setTimeout(() => dispatch({ type: 'FINISH', revision: state.revision }), duration)
     return () => window.clearTimeout(timer)

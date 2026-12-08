@@ -8,12 +8,12 @@ const sectionActions = {
 export const actionDuration = {
   INTRO: 650, WAVE: 2200, LOOK: 2000, CURIOUS: 1800, HAPPY: 1800,
   CELEBRATE: 2300, BORED: 3600, SLEEPY: 5000, MOVE_SIDE: 700,
-  SURPRISED: 1400, RETURN: 1600, POINT_LEFT: 2000, POINT_RIGHT: 2000,
+  SURPRISED: 1400, RETURN: 1600, POINT_LEFT: 2000, POINT_RIGHT: 2000, HOP: 1100,
 }
 
 export function companionReducer(state, event) {
   if (!state.started && !['SECTION', 'READY'].includes(event.type)) return state
-  const next = (action, extra = {}) => ({ ...state, ...extra, action, revision: state.revision + 1 })
+  const next = (action, extra = {}) => ({ ...state, duration: undefined, ...extra, action, revision: state.revision + 1 })
   switch (event.type) {
     case 'READY': return state.started ? state : next('INTRO', { started: true })
     case 'SECTION': {
@@ -29,10 +29,11 @@ export function companionReducer(state, event) {
     case 'MANY_TAPS': return state.busy ? state : next('SURPRISED')
     case 'INACTIVE': return state.busy ? state : next(event.sleepy ? 'SLEEPY' : 'BORED')
     case 'ACTIVITY': return ['BORED', 'SLEEPY'].includes(state.action) ? next('RETURN') : state
-    case 'MOVE': return state.busy || state.action === 'INTRO' ? state : next('MOVE_SIDE')
+    case 'MOVE': return state.busy || state.action === 'INTRO' ? state : next('MOVE_SIDE', event.ms ? { duration: event.ms } : {})
+    case 'PRESENT': return state.busy ? state : next(event.side === 'left' ? 'POINT_LEFT' : 'POINT_RIGHT')
     case 'FINISH':
       if (event.revision !== state.revision || state.busy) return state
-      return next(state.action === 'INTRO' ? 'WAVE' : 'IDLE')
+      return next(state.action === 'INTRO' ? 'WAVE' : state.action === 'MOVE_SIDE' ? 'HOP' : 'IDLE')
     default: return state
   }
 }

@@ -5,7 +5,7 @@
   pointer-events: none;
   contain: layout style;
 }
-.danivex-companion[data-travel="true"] { transition: transform 440ms cubic-bezier(.2,.8,.2,1); }
+.danivex-companion[data-travel="true"] { transition: transform var(--travel-ms, 440ms) cubic-bezier(.45,.05,.35,1); }
 .danivex-companion[data-mode="hero"] { z-index: 5; }
 .danivex-companion[data-mode="floating"] .companion-stage { animation: companion-arrive 180ms ease-out; }
 .companion-stage { position: absolute; inset: 0 0 28px; pointer-events: none; }
@@ -19,10 +19,10 @@
 .companion-dock-button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border-strong); background: var(--surface); color: var(--companion-gold, #f4c34d); cursor: pointer; border-radius: 6px; pointer-events: auto; }
 .companion-dock-button svg { width: 20px; height: 20px; }
 [data-companion-dock] { flex: 0 0 40px; width: 40px; height: 40px; }
-[data-companion-anchor] { width: 210px; height: 268px; flex: none; }
+[data-companion-anchor] { width: 300px; height: 384px; flex: none; }
 @media (hover: none) { .companion-controls { opacity: 1; } .companion-controls button { width: 36px; height: 32px; } }
 @media (max-width: 700px) {
-  [data-companion-anchor] { width: 116px; height: 162px; }
+  [data-companion-anchor] { width: 138px; height: 194px; }
   .danivex-companion[data-framing="portrait"] .companion-stage { left: -10px; right: -10px; }
 }
 @keyframes companion-arrive { from { opacity: 0; } to { opacity: 1; } }
@@ -43,5 +43,15 @@
   content: ''; position: absolute; right: -.35rem; bottom: .1rem; width: .9rem; height: .9rem;
   background: inherit; clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
+.companion-bubble.bubble-right { right: auto; left: 64%; border-radius: 1rem 1rem 1rem .25rem; transform-origin: 0 100%; }
+.companion-bubble.bubble-right::after { right: auto; left: -.35rem; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.companion-bubble.bubble-dock { top: 52px; right: 0; border-radius: 1rem .25rem 1rem 1rem; transform-origin: 100% 0; }
+.companion-bubble.bubble-dock::after { display: none; }
 @keyframes companion-bubble-pop { from { opacity: 0; transform: scale(.4) translateY(.5rem); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .companion-bubble { animation: none; } }
+
+/* The text the Companion is reading right now. */
+.companion-reading {
+  outline: 2px solid rgb(255 75 62 / .85); outline-offset: 6px; border-radius: 4px;
+  background: rgb(255 75 62 / .07); transition: outline-color .2s ease, background-color .2s ease;
+}

@@ -37,3 +37,24 @@ export function chooseCompanionPlacement({ width, height, anchor, dock, obstacle
   }
   return docked
 }
+
+// Desktop "roaming" mode: the character moves to free spots near what it talks about,
+// never over text or controls. Returns null when no free spot exists.
+export function chooseRoamingSpot({ width, height, obstacles = [], previous, target, size, keep = true, step = 24 }) {
+  const { w, h } = size
+  const fits = (b) => b.left >= 8 && b.right <= width - 8 && b.top >= 76 && b.bottom <= height - 8
+    && !obstacles.some((obstacle) => intersects(b, obstacle))
+  if (keep && !target && previous?.mode === 'floating' && previous.width === w && fits(previous)) return previous
+  const goal = target || (previous ? { x: previous.left + w / 2, y: previous.top + h / 2 } : { x: width - w / 2 - 24, y: height - h / 2 - 24 })
+  let best = null
+  for (let top = 76; top + h <= height - 8; top += step) {
+    for (let left = 8; left + w <= width - 8; left += step) {
+      const b = rect(left, top, w, h)
+      const d = Math.hypot(left + w / 2 - goal.x, top + h / 2 - goal.y)
+      if (best && d >= best.d) continue
+      if (fits(b)) best = { d, b }
+    }
+  }
+  if (!best) return null
+  return { ...best.b, mode: 'floating', side: best.b.left + w / 2 < width / 2 ? 'left' : 'right' }
+}
