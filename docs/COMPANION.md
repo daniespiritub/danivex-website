@@ -37,7 +37,12 @@ distance-based transition, the model turns toward the run (`facing`) and lands w
 Each section is summarized once; clicking text highlights it (`.companion-reading`), the
 character points at it and reads it aloud (only after a user gesture; a speaker button
 mutes it and the choice persists). Small screens skip automatic summaries. If the voice
-is missing or fails at once, the bubble stays up long enough to read. Draco geometry and an embedded
+is missing or fails at once, the bubble stays up long enough to read.
+
+Fixed lines play pre-generated clips (`public/companion/voice`, see
+`scripts/companion/voice/README.md`); the mouth follows the clip loudness through a Web
+Audio analyser. Clicked text uses the browser voice: `languageChunks()` reads each sentence
+with a voice of its own language and `spokenForm()` says English names the gamer way. Draco geometry and an embedded
 4096 WebP atlas keep the asset near 2 MB (about 70k triangles, 2 draw calls).
 
 ## Runtime Responsibilities

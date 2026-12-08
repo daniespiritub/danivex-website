@@ -4,7 +4,7 @@ import { createCompanionLighting } from './lighting.js'
 import { loadCharacter } from './loadCharacter.js'
 import { getCompanionFraming } from './framing.js'
 
-export default function CompanionRenderer({ action, pointer, motion, active, framing = 'full', facing = 0, talking = false, onUnavailable, onReady }) {
+export default function CompanionRenderer({ action, pointer, motion, active, framing = 'full', facing = 0, talking = false, voiceLevel = null, onUnavailable, onReady }) {
   const canvasRef = useRef(null)
   const runtime = useRef(null)
 
@@ -68,7 +68,7 @@ export default function CompanionRenderer({ action, pointer, motion, active, fra
           const delta = Math.min((now - last) / 1000, 0.075)
           last = now
           elapsed += props.motion ? delta : 0
-          character.update({ time: elapsed, delta: props.motion ? delta : 1, action: props.action, pointer: props.pointer.current, motion: props.motion, facing: props.facing, talking: props.talking })
+          character.update({ time: elapsed, delta: props.motion ? delta : 1, action: props.action, pointer: props.pointer.current, motion: props.motion, facing: props.facing, talking: props.talking, talkLevel: props.voiceLevel?.current ?? null })
           updateCamera(delta)
           renderer.render(scene, camera)
           canvas.dataset.rendered = 'true'
@@ -111,7 +111,7 @@ export default function CompanionRenderer({ action, pointer, motion, active, fra
     }
   }, [onUnavailable, onReady, pointer])
 
-  useEffect(() => { runtime.current?.update({ action, pointer, motion, active, framing, facing, talking }) }, [action, pointer, motion, active, framing, facing, talking])
+  useEffect(() => { runtime.current?.update({ action, pointer, motion, active, framing, facing, talking, voiceLevel }) }, [action, pointer, motion, active, framing, facing, talking, voiceLevel])
 
   return <div ref={canvasRef} aria-hidden="true" className="companion-canvas" />
 }
