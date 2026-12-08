@@ -5,7 +5,7 @@ import { actionDuration, companionReducer, initialCompanionState } from './machi
 function readPreferences() {
   try {
     const value = JSON.parse(localStorage.getItem('danivex:companion') || '{}')
-    return { paused: value?.paused === true, minimized: value?.minimized === true, voice: value?.voice !== false }
+    return { paused: value?.paused === true, minimized: value?.minimized === true }
   } catch { return {} }
 }
 
