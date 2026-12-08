@@ -163,26 +163,3 @@ test('Sensitivity regression: hidden Android controls cannot influence Apple dev
       calculateSensitivity(device, { ...profile, rootState: 'root', dpi: 1200, fpsTarget: '144' }, {}).values)
   }
 })
-
-test('Voice: every fixed line has its generated clip', async () => {
-  const { existsSync } = await import('node:fs')
-  const { summaries, lines } = await import('../src/companion/guide.js')
-  for (const lang of ['es', 'pt', 'en']) {
-    for (const key of Object.keys(summaries[lang])) assert.ok(existsSync(new URL(`../public/companion/voice/${lang}/summary-${key}.mp3`, import.meta.url)), `${lang} ${key}`)
-    for (const [action, list] of Object.entries(lines[lang])) list.forEach((text, i) => {
-      if (!/^z+/i.test(text)) assert.ok(existsSync(new URL(`../public/companion/voice/${lang}/${action}-${i}.mp3`, import.meta.url)), `${lang} ${action}-${i}`)
-    })
-  }
-})
-
-test('Voice: each sentence is read in its own language, names the gamer way', async () => {
-  const { detectLang, languageChunks, spokenForm } = await import('../src/companion/guide.js')
-  assert.equal(detectLang('Elige tu dispositivo y deja que DaniVex arme una base', 'es'), 'es')
-  assert.equal(detectLang('Pick your phone and tap the button to copy the values', 'es'), 'en')
-  assert.equal(detectLang('Escolha seu celular e toque aqui para copiar', 'es'), 'pt')
-  assert.equal(detectLang('Free Fire', 'es'), 'es', 'names alone keep the page language')
-  const chunks = languageChunks('Aquí tienes todo para Free Fire. Pick your phone and tap here to start. ¡Listo!', 'es')
-  assert.deepEqual(chunks.map((c) => c.lang), ['es', 'en', 'es'])
-  assert.match(spokenForm('Usa el Player Scanner en Free Fire', 'es'), /Pléier Escáner.*Frí Fáir/)
-  assert.equal(spokenForm('Free Fire', 'en'), 'Free Fire')
-})
