@@ -115,13 +115,13 @@ def lift_corners(x, amt):
 
 SHAPES = {   # name: (width scale, top(x, u), bottom(x, u)) in concept pixels; x in [-1, 1]
     'Closed': (1.0, lambda x, u: smile_v(u), lambda x, u: smile_v(u) + 0.01),
-    'MouthOpen': (0.78, lambda x, u: smile_v(u) - 1.5, lambda x, u: smile_v(u) + 24 * (1 - x * x) ** 0.8),
-    'MouthO': (0.40, lambda x, u: 482 - 15 * (1 - x * x) ** 0.5, lambda x, u: 484 + 15 * (1 - x * x) ** 0.5),
-    'MouthWide': (1.12, lambda x, u: smile_v(u) - 2 + lift_corners(x, 4), lambda x, u: smile_v(u) - 2 + lift_corners(x, 4) + 30 * (1 - x * x) ** 0.7),
-    'MouthE': (0.88, lambda x, u: smile_v(u) - 1, lambda x, u: smile_v(u) + 11 * (1 - x * x) ** 0.7),
+    'MouthOpen': (0.70, lambda x, u: smile_v(u) - 1, lambda x, u: smile_v(u) + 14 * (1 - x * x) ** 0.8),
+    'MouthO': (0.30, lambda x, u: 481 - 8 * (1 - x * x) ** 0.5, lambda x, u: 483 + 9 * (1 - x * x) ** 0.5),
+    'MouthWide': (1.05, lambda x, u: smile_v(u) - 1.5 + lift_corners(x, 4), lambda x, u: smile_v(u) - 1.5 + lift_corners(x, 4) + 18 * (1 - x * x) ** 0.7),
+    'MouthE': (0.82, lambda x, u: smile_v(u) - 0.5, lambda x, u: smile_v(u) + 7 * (1 - x * x) ** 0.7),
     'MouthFrown': (0.72, lambda x, u: 476 + 8 * x * x, lambda x, u: 476.01 + 8 * x * x),
     'MouthSmirk': (0.92, lambda x, u: 482 + 2 * x * x - 9 * max(0.0, x) ** 2, lambda x, u: 482.01 + 2 * x * x - 9 * max(0.0, x) ** 2),
-    'MouthSmallO': (0.22, lambda x, u: 481 - 7 * (1 - x * x) ** 0.5, lambda x, u: 482 + 7 * (1 - x * x) ** 0.5),
+    'MouthSmallO': (0.18, lambda x, u: 481 - 4.5 * (1 - x * x) ** 0.5, lambda x, u: 482 + 4.5 * (1 - x * x) ** 0.5),
 }
 MR, MC = 9, 25
 cav, line = {}, {}
@@ -155,7 +155,7 @@ xs_ = xx * 2 - 1
 interior = np.array([0.40, 0.09, 0.10]); rim = np.array([0.26, 0.06, 0.06])
 teeth = np.array([0.97, 0.95, 0.92]); tongue = np.array([0.86, 0.38, 0.40])
 col = np.broadcast_to(interior, (W, W, 3)).copy()
-tmask = (yy > 0.05) & (yy < 0.27) & (np.abs(xs_) < 0.72)
+tmask = (yy > 0.06) & (yy < 0.20) & (np.abs(xs_) < 0.6)
 col[tmask] = teeth
 gmask = ((xs_ / 0.62) ** 2 + ((yy - 0.92) / 0.38) ** 2) < 1
 col[gmask] = tongue
