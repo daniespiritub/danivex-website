@@ -93,7 +93,7 @@ export function createCharacterRuntime(gltf, asset) {
   let faceAction = null
   return {
     root,
-    update({ delta, action, pointer = { x: 0, y: 0 }, motion, facing = 0, talking = false }) {
+    update({ delta, action, pointer = { x: 0, y: 0 }, motion, facing = 0, talking = false, talkLevel = null }) {
       if (disposed) return
       const dt = motion ? Math.min(Math.max(delta, 0), .1) : 0
       elapsed += dt
@@ -139,7 +139,11 @@ export function createCharacterRuntime(gltf, asset) {
         for (const name of mouthNames) targets[name] = 0
         const syllable = Math.floor((talking ? elapsed : since) / .11)
         const shape = visemes[(syllable * 5 + 3) % visemes.length]
-        if (shape) targets[shape] = .5 + .3 * ((syllable * 7) % 3) / 2
+        if (typeof talkLevel === 'number') {
+          // Real voice: open with the loudness, close in the pauses between words.
+          const open = MathUtils.clamp((talkLevel - .06) * 1.7, 0, .85)
+          if (open > .05) targets[shape || 'MouthOpen'] = open
+        } else if (shape) targets[shape] = .5 + .3 * ((syllable * 7) % 3) / 2
       }
       if (!motion) {
         // Paused / reduced motion: never freeze mid-word with the mouth open.

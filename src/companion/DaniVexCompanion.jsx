@@ -2,7 +2,7 @@ import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } f
 import { PiPauseBold, PiPlayBold, PiMinusBold, PiHandWavingBold, PiSpeakerHighBold, PiSpeakerSlashBold } from 'react-icons/pi'
 import { useCompanionController } from './useCompanionController.js'
 import { useCompanionPosition } from './useCompanionPosition.js'
-import { canSpeak, lines, readableTarget, shorten, speak, stopSpeaking, summaries } from './guide.js'
+import { canSpeak, clipUrl, lines, playClip, readableTarget, shorten, speak, stopSpeaking, summaries } from './guide.js'
 import './companion.css'
 
 const Renderer = lazy(() => import('./CompanionRenderer.jsx'))
@@ -31,6 +31,7 @@ function Companion() {
   const timers = useRef({})
   const reading = useRef(null)
   const seen = useRef(new Set())
+  const voiceLevel = useRef(null)
   const onUnavailable = useCallback(() => setUnavailable(true), [])
   const onReady = useCallback(() => dispatch({ type: 'READY' }), [dispatch])
   const position = useCompanionPosition({ minimized: Boolean(preferences.minimized || unavailable), dispatch, focus })
@@ -56,7 +57,7 @@ function Companion() {
   }, [])
 
   // Show a line in the bubble; optionally read it aloud and point at an element.
-  const say = useCallback((text, { voice = false, element = null, point = false, user = false } = {}) => {
+  const say = useCallback((text, { voice = false, element = null, point = false, user = false, clip = null } = {}) => {
     const t = timers.current
     window.clearTimeout(t.hide); window.clearTimeout(t.point)
     clearReading()
@@ -73,14 +74,26 @@ function Companion() {
       t.hide = window.setTimeout(() => { speaking.current = false; setSpeech(null); setTalking(false); clearReading() }, delay)
     }
     const activated = navigator.userActivation ? navigator.userActivation.hasBeenActive : true
-    const spoken = voice && voiceOn && activated
-      && speak(shorten(text, 600), lang, {
+    const readTime = Math.min(9000, Math.max(2600, text.length * 62))
+    const canVoice = voice && voiceOn && activated
+    if (canVoice && clip) {
+      // Pre-generated DaniVex voice; the mouth follows its loudness.
+      stopSpeaking()
+      finish(readTime + 4000)
+      playClip(clipUrl(lang, clip), {
+        onStart: () => setTalking(true),
+        onEnd: () => { setTalking(false); finish(900) },
+        level: (value) => { voiceLevel.current = value },
+      }).then((ok) => { if (!ok) finish(readTime) })
+    } else {
+      const spoken = canVoice && speak(shorten(text, 600), lang, {
         onStart: () => { t.voiceStart = Date.now(); setTalking(true) },
         // A voice that ends at once failed (no voices installed): keep the bubble up to read.
-        onEnd: () => { setTalking(false); finish(Date.now() - (t.voiceStart || 0) < 700 ? Math.min(9000, Math.max(2600, text.length * 62)) : 900) },
+        onEnd: () => { setTalking(false); finish(Date.now() - (t.voiceStart || 0) < 700 ? readTime : 900) },
       })
-    if (!spoken) { stopSpeaking(); finish(Math.min(9000, Math.max(2600, text.length * 62))) }
-    else finish(Math.min(40000, 3000 + shorten(text, 600).length * 95))   // fallback if the voice never reports its end
+      if (!spoken) { stopSpeaking(); finish(readTime) }
+      else finish(Math.min(40000, 3000 + shorten(text, 600).length * 95))   // fallback if the voice never reports its end
+    }
     if (point) {
       t.point = window.setTimeout(() => {
         const box = element?.getBoundingClientRect()
@@ -94,7 +107,8 @@ function Companion() {
   useEffect(() => {
     const options = lines[lang][state.action]
     if (!options || !state.started || speaking.current || !present) return undefined
-    const timer = window.setTimeout(() => say(options[state.revision % options.length]), 0)
+    const index = state.revision % options.length
+    const timer = window.setTimeout(() => say(options[index], { voice: engaged.current, clip: `${state.action}-${index}` }), 0)
     return () => window.clearTimeout(timer)
   }, [state.action, state.revision, state.started, lang, present, say])
 
@@ -108,7 +122,7 @@ function Companion() {
       seen.current.add(section)
       // Small screens: no automatic summaries over the content; never interrupt a reading.
       if (window.innerWidth < 700 || speaking.current === 'user') return
-      say(text, { voice: engaged.current, point: section !== 'inicio' })
+      say(text, { voice: engaged.current, point: section !== 'inicio', clip: `summary-${section}` })
     }, section === 'inicio' ? 3600 : 900)
     return () => window.clearTimeout(timer)
   }, [position.section, state.started, lang, present, hidden, say])
@@ -145,7 +159,7 @@ function Companion() {
     engaged.current = true
     interact()
     const text = summaries[lang][position.section]
-    if (text) window.setTimeout(() => say(text, { voice: true, user: true }), 0)
+    if (text) window.setTimeout(() => say(text, { voice: true, user: true, clip: `summary-${position.section}` }), 0)
   }
 
   const bubbleSide = docked ? 'dock' : position.mode === 'floating' && position.left < 280 ? 'right' : 'left'
@@ -190,7 +204,7 @@ function Companion() {
         {ready && present && (
           <Suspense fallback={null}>
             <Renderer action={state.action} pointer={pointer} motion={!paused} framing={position.framing || 'full'}
-              facing={position.facing || 0} talking={talking}
+              facing={position.facing || 0} talking={talking} voiceLevel={voiceLevel}
               active={visible && !hidden && !docked} onUnavailable={onUnavailable} onReady={onReady} />
           </Suspense>
         )}
