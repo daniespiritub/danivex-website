@@ -113,7 +113,7 @@ const TROUBLESHOOTING = [
 export default function RootSamsung() {
   return (
     <>
-      <SiteNav scanner skipTarget="main-content" />
+      <SiteNav scanner activeSection="samsung-root" skipTarget="main-content" />
       <main id="main-content" className="rm-main" data-companion-obstacle>
 
         <section className="rm-hero">

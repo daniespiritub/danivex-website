@@ -92,7 +92,7 @@ const TROUBLESHOOTING = [
 export default function RootRedMagic11Pro() {
   return (
     <>
-      <SiteNav scanner skipTarget="main-content" />
+      <SiteNav scanner activeSection="redmagic-root" skipTarget="main-content" />
       <main id="main-content" className="rm-main" data-companion-obstacle>
 
         <section className="rm-hero">
