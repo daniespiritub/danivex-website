@@ -3,14 +3,16 @@ import { tools, platformCopy } from '../../data/ecosystem.js'
 import { toolIcons } from './toolIcons.js'
 import daidShot from '../../assets/daid-screens/inicio.webp'
 import fastbootShot from '../../assets/redmagic-guide/fastboot-unlocked.webp'
+import galaxyShot from '../../assets/samsung-guide/s21-oem-unlocked.webp'
 import sensiReadout from '../../assets/sensi-readout.webp'
 import { useTilt } from '../../hooks/useTilt.js'
 
-// Arte real de cada herramienta: captura de DAiD, captura de la guia RedMagic,
+// Arte real de cada herramienta: captura de DAiD, capturas de las guias de root,
 // emblemas de rango que usa el Player Scanner y los valores de sensibilidad.
 function ToolArt({ id }) {
   if (id === 'mobilador') return <img className="tool-art-shot" src={daidShot} alt="" loading="lazy" decoding="async" />
   if (id === 'redmagic') return <img className="tool-art-shot tool-art-phone" src={fastbootShot} alt="" loading="lazy" decoding="async" />
+  if (id === 'samsung') return <img className="tool-art-shot tool-art-phone tool-art-galaxy" src={galaxyShot} alt="" loading="lazy" decoding="async" />
   if (id === 'scanner') {
     return (
       <div className="tool-art-emblems" aria-hidden="true">
