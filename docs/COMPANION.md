@@ -2,34 +2,21 @@
 
 ## Asset and Rights
 
-The rejected procedural character has been removed, including its fallback.
-`public/companion/DaniVexCharacter.glb` is a genuinely rigged 3D adaptation of
-Blender Studio's professionally authored Snow v4. It is a licensed derivative,
-not an exclusively original DaniVex sculpt. Required credit:
-**Snow Rig (CC) Blender Foundation | studio.blender.org**.
-
-Source: https://studio.blender.org/characters/snow/v4/
-License: https://creativecommons.org/licenses/by/4.0/
-Attribution is embedded in the GLB and linked from the website footer through
-`public/companion/CREDITS.txt`. Complete CC BY, Three.js MIT and Draco Apache
-license notices are distributed beside the asset.
-
-DaniVex adaptations include graphite fabric, violet trousers, red fabric/suede,
-rubber soles, raised gold DV monogram, baked PBR atlases, independent web rig,
-facial morphs and authored Companion clips. No geometry from the rejected
-character is included. The original Blender source remains untouched.
+`public/companion/DaniVexChibi.glb` is the DaniVex chibi, built from the DaniVex
+concept art (black cap with yellow D, black/red jacket, violet cargo pants). It
+replaces the earlier Snow-based character, which was removed with its credits.
+The base shape was generated with TripoSG (MIT) from the concept art; the face and
+clothes are the concept art projected from the front, hidden surfaces use clean
+region colors, and the eyelids, skeleton and clips were made for DaniVex.
+`public/companion/CREDITS.txt` (linked from the footer) lists the Three.js and Draco notices.
 
 ## Art Pipeline
 
-`scripts/companion/README.md` documents the official source/checksums and the
-Blender 4.5 pipeline. `build.ps1` produces an editable blend and a compressed
-candidate in ignored `.qa/companion-source/web`; it never publishes automatically.
-The source CloudRig runs only during local authoring, not in the website.
-
-The web asset has 73 deform bones, 14 named clips and six facial morphs:
-Blink, Smile, Surprised, Curious, Sleepy and Relaxed. Body/fingers use skinning; head/eye
-bones add bounded pointer tracking. Draco geometry and embedded WebP textures
-keep the asset at 7,951,192 bytes. Normal-map tangents are baked before final compression.
+`scripts/companion/README.md` documents the Blender 5.2 scripts in
+`scripts/companion/chibi/`. The web asset has 21 bones, 14 named clips and an
+eyelid mesh with five shape keys: Blink, Sleepy, Relaxed, Curious and Smile.
+Eyes are painted, so gaze uses the head bone only. Draco geometry and an embedded
+4096 WebP atlas keep the asset near 2 MB (about 70k triangles, 2 draw calls).
 
 ## Runtime Responsibilities
 

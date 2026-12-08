@@ -287,7 +287,7 @@ Giant condensed uppercase phrases on DaniVex Red, alternating solid ink and 2px 
 Headings, copy blocks, previews and the footer wordmark open with a slanted polygon sweep left to right; tiles, the sensitivity panel and the release row unfold from the top-left corner into their own cut shape. 1100ms clip and 700ms fade on the expo-out curve, 110ms stagger. Content is visible by default and only hidden once the script marks the page ready.
 
 ### 3D Companion
-One transparent, lazily loaded Three.js renderer showing a stylized young gamer adapted from Blender Studio Snow v4 under CC BY 4.0, credited publicly in the footer. It stands on a pulsing blue stage pool at the hero anchor, uses sections' declared sides and obstacles to keep clear of content, docks in a reserved nav slot when no safe space remains, and hides when there is too little room. Motion and minimize preferences persist locally. Reduced motion pauses it; the render loop runs only while visible.
+One transparent, lazily loaded Three.js renderer showing the DaniVex chibi (black cap with yellow D, black/red jacket, violet cargo pants) built from the DaniVex concept art. It stands on a pulsing blue stage pool at the hero anchor, uses sections' declared sides and obstacles to keep clear of content, docks in a reserved nav slot when no safe space remains, and hides when there is too little room. Motion and minimize preferences persist locally. Reduced motion pauses it; the render loop runs only while visible.
 
 ### Reduced Motion
 With reduced motion: the hero canvas draws a single still frame; the letter slam, rise-ins, marquee, scroll nudge and stage pulse stop; tilt is ignored and tile and screenshot transforms reset; reveal wipes never hide content.

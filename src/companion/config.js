@@ -1,6 +1,6 @@
 // Independently replaceable licensed character; no procedural fallback.
 export const companionAsset = {
-  modelUrl: '/companion/DaniVexCharacter.glb',
+  modelUrl: '/companion/DaniVexChibi.glb',
   height: 3.7,
   rotationY: -.08,
   clips: {

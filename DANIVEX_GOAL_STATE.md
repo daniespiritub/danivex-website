@@ -1,5 +1,9 @@
 # DaniVex Goal State
 
+> Superseded on 2026-12-08: the Snow-based character described below was replaced by the
+> DaniVex chibi (`public/companion/DaniVexChibi.glb`). See `docs/COMPANION.md`.
+
+
 ## PRODUCTION VERIFIED - 2026-09-15
 
 The user rejected the shipped procedural character. Its geometry, proportions

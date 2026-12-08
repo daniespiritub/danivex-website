@@ -31,25 +31,24 @@ function fixture() {
   return { runtime, mesh, head, eye, driver, advance }
 }
 
-test('GLB: complete licensed rig, facial shapes, textures and required animations', () => {
-  const buffer = readFileSync(new URL('../public/companion/DaniVexCharacter.glb', import.meta.url))
+test('GLB: rigged chibi with eyelid shapes, textures and required animations', () => {
+  const buffer = readFileSync(new URL('../public/companion/DaniVexChibi.glb', import.meta.url))
   assert.equal(buffer.toString('ascii', 0, 4), 'glTF')
   assert.equal(buffer.readUInt32LE(4), 2)
   assert.equal(buffer.readUInt32LE(8), buffer.length)
-  assert.ok(buffer.length < 8_000_000, 'compressed asset budget')
+  assert.ok(buffer.length < 4_000_000, 'compressed asset budget')
   const gltf = JSON.parse(buffer.toString('utf8', 20, 20 + buffer.readUInt32LE(12)))
-  assert.match(gltf.asset.copyright, /Snow Rig.*Blender Foundation.*CC BY 4.0/)
-  assert.ok(gltf.skins.some((skin) => skin.joints.length >= 70))
-  assert.ok(gltf.nodes.some((node) => /Finger_Index3/.test(node.name)))
-  assert.ok(gltf.nodes.some((node) => /Eye/.test(node.name)))
+  assert.equal(gltf.asset.copyright, 'DaniVex')
+  assert.ok(gltf.skins.some((skin) => skin.joints.length >= 20))
+  assert.ok(gltf.nodes.some((node) => node.name === 'DEF-Head'))
+  for (const bone of ['Hand.L', 'Hand.R', 'Foot.L', 'Foot.R']) assert.ok(gltf.nodes.some((node) => node.name === bone), bone)
   const names = gltf.animations.map((animation) => animation.name)
   for (const clip of ['Idle', 'Wave', 'Look', 'PointLeft', 'PointRight', 'Happy', 'Celebrate', 'Thinking', 'Surprised', 'Walk', 'Hop', 'Bored', 'Sleepy', 'Return']) assert.ok(names.includes(clip), clip)
   for (const aliases of Object.values(companionAsset.clips)) assert.ok(aliases.some((name) => names.includes(name)), aliases.join(', '))
-  for (const shape of ['Blink', 'Smile', 'Surprised', 'Curious', 'Sleepy', 'Relaxed']) assert.ok(gltf.meshes.some((mesh) => mesh.extras?.targetNames?.includes(shape)), shape)
+  for (const shape of ['Blink', 'Sleepy', 'Relaxed', 'Curious', 'Smile']) assert.ok(gltf.meshes.some((mesh) => mesh.extras?.targetNames?.includes(shape)), shape)
   for (const image of gltf.images) { assert.ok(Number.isInteger(image.bufferView)); assert.equal(image.uri, undefined) }
   assert.ok(gltf.extensionsUsed.includes('KHR_draco_mesh_compression'))
   assert.ok(gltf.extensionsUsed.includes('EXT_texture_webp'))
-  for (const mesh of gltf.meshes) for (const primitive of mesh.primitives) assert.ok(Number.isInteger(primitive.attributes.TANGENT))
 })
 
 test('Runtime: shared Intro/Idle alias switches to looping instead of freezing', () => {

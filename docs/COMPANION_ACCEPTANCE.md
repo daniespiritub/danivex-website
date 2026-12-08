@@ -1,5 +1,9 @@
 # Companion Replacement Acceptance
 
+> Superseded on 2026-12-08: the Snow-based character described below was replaced by the
+> DaniVex chibi (`public/companion/DaniVexChibi.glb`). See `docs/COMPANION.md`.
+
+
 Date: 2026-09-15. Scope: replacing the rejected procedural Companion, not a
 redesign of the other tools. The original detailed request is attachment a8314e1e.
 
