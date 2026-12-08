@@ -26,10 +26,15 @@ export const tools = [
   { ...mobilador, href: '#mobilador', icon: 'desktop',
     name: { es: mobilador.name, pt: mobilador.name, en: mobilador.name },
     description: { es: 'Juega tu Android en el PC con teclado y mouse.', pt: 'Jogue seu Android no PC com teclado e mouse.', en: 'Play your Android on PC with keyboard and mouse.' } },
+  { id: 'redmagic', href: '/root-redmagic', platform: 'RedMagic', icon: 'root',
+    name: { es: 'Root RedMagic', pt: 'Root RedMagic', en: 'RedMagic root' },
+    description: { es: 'Guías gratis para desbloquear y rootear tu RedMagic.', pt: 'Guias grátis para desbloquear e fazer root no seu RedMagic.', en: 'Free guides to unlock and root your RedMagic.' } },
 ]
 
 export const platformCopy = {
   es: { purpose: 'Herramientas para gamers.', hero: 'Ajusta tu sensibilidad. Explora jugadores. Lleva tu Android al PC. Todo en DaniVex.',
+    heroLine: 'Sensibilidad, scanner, PC y root. Todo lo que tu Free Fire necesita, en un solo lugar.', ctaSensi: 'Generar sensibilidad', ctaDaid: 'Descargar DAiD', scroll: 'Desliza',
+    marquee: ['Sensibilidad Free Fire', 'Player Scanner', 'DAiD para PC', 'Root RedMagic', 'Comunidad DaniVex'], toolsHeading: 'Elige tu arma', toolOpen: 'Abrir', joinTitle: 'Únete a la comunidad', joinCta: 'Entrar al Discord',
     tools: 'Elige tu próxima herramienta', toolsText: 'Del primer ajuste a la próxima partida.', open: 'Abrir herramienta',
     mobileToPc: 'Juega tu Android en el PC.', mobiladorText: 'DAiD muestra y controla tu teléfono Android desde Windows, pensado para jugar Free Fire con la menor latencia posible.',
     screenTabs: ['Inicio', 'Mapeador', 'Acerca de'], version: 'Versión', release: 'Ver versión en GitHub',
@@ -45,6 +50,8 @@ export const platformCopy = {
       credits: 'DAiD es un proyecto independiente de DaniVex. Usa scrcpy (licencia Apache 2.0) como motor de video, sin modificarlo.' },
   },
   pt: { purpose: 'Ferramentas para gamers.', hero: 'Ajuste sua sensibilidade. Explore jogadores. Leve seu Android ao PC. Tudo na DaniVex.',
+    heroLine: 'Sensibilidade, scanner, PC e root. Tudo o que seu Free Fire precisa, em um só lugar.', ctaSensi: 'Gerar sensibilidade', ctaDaid: 'Baixar DAiD', scroll: 'Role',
+    marquee: ['Sensibilidade Free Fire', 'Player Scanner', 'DAiD para PC', 'Root RedMagic', 'Comunidade DaniVex'], toolsHeading: 'Escolha sua arma', toolOpen: 'Abrir', joinTitle: 'Entre na comunidade', joinCta: 'Entrar no Discord',
     tools: 'Escolha sua próxima ferramenta', toolsText: 'Do primeiro ajuste à próxima partida.', open: 'Abrir ferramenta',
     mobileToPc: 'Jogue seu Android no PC.', mobiladorText: 'O DAiD mostra e controla seu celular Android no Windows, pensado para jogar Free Fire com a menor latência possível.',
     screenTabs: ['Início', 'Mapeador', 'Sobre'], version: 'Versão', release: 'Ver versão no GitHub',
@@ -60,6 +67,8 @@ export const platformCopy = {
       credits: 'O DAiD é um projeto independente da DaniVex. Usa o scrcpy (licença Apache 2.0) como motor de vídeo, sem modificá-lo.' },
   },
   en: { purpose: 'Tools for gamers.', hero: 'Tune your sensitivity. Explore players. Bring your Android to PC. All in DaniVex.',
+    heroLine: 'Sensitivity, scanner, PC and root. Everything your Free Fire needs, in one place.', ctaSensi: 'Generate sensitivity', ctaDaid: 'Download DAiD', scroll: 'Scroll',
+    marquee: ['Free Fire sensitivity', 'Player Scanner', 'DAiD for PC', 'RedMagic root', 'DaniVex community'], toolsHeading: 'Pick your weapon', toolOpen: 'Open', joinTitle: 'Join the community', joinCta: 'Join the Discord',
     tools: 'Choose your next tool', toolsText: 'From the first adjustment to the next match.', open: 'Open tool',
     mobileToPc: 'Play your Android on PC.', mobiladorText: 'DAiD shows and controls your Android phone from Windows, built to play Free Fire with the lowest possible latency.',
     screenTabs: ['Home', 'Key mapper', 'About'], version: 'Version', release: 'View release on GitHub',

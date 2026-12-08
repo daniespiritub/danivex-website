@@ -6,6 +6,7 @@
 @import './styles/home/sensitivity.css';
 @import './styles/home/layout.css';
 @import './styles/home/responsive.css';
+@import './styles/home/overhaul.css';
 
 .account-nav-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: #f4f4f6; font-size: 12px; text-decoration: none; }
 .account-nav-link svg { width: 24px; height: 24px; }

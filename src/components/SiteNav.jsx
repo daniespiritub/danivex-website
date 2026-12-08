@@ -7,6 +7,7 @@ import AccountLink from '../account/AccountLink.jsx'
 
 export default function SiteNav({ activeSection, language = 'es', onLanguage, scanner = false, skipTarget }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const nav = useRef(null)
   const toggle = useRef(null)
   const text = copy[language]
@@ -21,6 +22,12 @@ export default function SiteNav({ activeSection, language = 'es', onLanguage, sc
     { href: `${prefix}#comunidad`, id: 'comunidad', label: text.community },
   ]
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  useEffect(() => {
     if (!open) return undefined
     const close = (event) => {
       if (event.type === 'keydown' && event.key === 'Escape') { setOpen(false); toggle.current?.focus() }
@@ -31,7 +38,8 @@ export default function SiteNav({ activeSection, language = 'es', onLanguage, sc
     return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', close) }
   }, [open])
   return (
-    <nav className="navbar" ref={nav} aria-label={words.menu}>
+    <nav className={`navbar${scrolled ? ' is-scrolled' : ''}`} ref={nav} aria-label={words.menu}>
+      <span className="nav-progress" aria-hidden="true" />
       <a className="skip-link" href={skipTarget ? `#${skipTarget}` : scanner ? '#player-uid-input' : '#sensibilidad'}>{words.skip}</a>
       <div className="nav-inner">
         <a className="brand" href={scanner ? '/' : '#inicio'} aria-label={`DaniVex · ${words.home}`}>

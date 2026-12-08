@@ -7,11 +7,19 @@
 .daid-faq details { border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); }
 .daid-faq summary { cursor: pointer; list-style: none; padding: 16px 44px 16px 18px; font-size: 14px; font-weight: 600; position: relative; }
 .daid-faq summary::-webkit-details-marker { display: none; }
-.daid-faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--accent-strong); font-size: 18px; font-weight: 500; }
-.daid-faq details[open] summary::after { content: '−'; }
+.daid-faq summary::before, .daid-faq summary::after { content: ''; position: absolute; right: 20px; top: 50%; width: 14px; height: 2px; background: var(--accent-strong); transition: transform 240ms ease; }
+.daid-faq summary::after { transform: rotate(90deg); }
+.daid-faq details[open] summary::after { transform: rotate(0deg); }
 .daid-faq details p { padding: 0 18px 18px; font-size: 13px; line-height: 1.75; color: var(--text-muted); }
 .daid-faq-more { margin-top: 22px; font-size: 13px; color: var(--text-muted); }
 .daid-faq-more a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) {
   .platform-section.daid-page-hero { padding-top: 40px; }
 }
+.platform-page.daid-page { padding-top: 40px; }
+.platform-page .daid-page-hero { display: flex; flex-direction: column; }
+.platform-page .daid-page-hero h1 { font-family: var(--font-brand); font-size: clamp(46px, 6.2vw, 88px); font-weight: 900; line-height: 0.9; text-transform: uppercase; max-width: 16ch; margin-top: 0; }
+.platform-page .daid-page-hero .daid-page-eyebrow { order: 1; margin-top: 18px; }
+.platform-page .daid-page-hero > p:last-child { order: 2; }
+.platform-page .daid-faq summary { font-family: var(--font-brand); font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+.platform-page .daid-faq details { border-radius: 0; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); border: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }

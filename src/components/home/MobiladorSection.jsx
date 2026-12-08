@@ -7,6 +7,8 @@ import daidLogo from '../../assets/daid-logo.webp'
 import { mobilador, platformCopy } from '../../data/ecosystem.js'
 import { copy } from '../../data/copy.js'
 import { reactCompanion } from '../../companion/config.js'
+import { useTilt } from '../../hooks/useTilt.js'
+import BrandText from './BrandText.jsx'
 
 const screens = [screenInicio, screenMapeador, screenAcerca]
 
@@ -16,6 +18,7 @@ function Wordmark() {
 
 export default function MobiladorSection({ language, pageLink = true }) {
   const [screen, setScreen] = useState(0)
+  const tilt = useTilt(6)
   const text = copy[language]
   const words = platformCopy[language]
   const daid = words.daid
@@ -23,8 +26,9 @@ export default function MobiladorSection({ language, pageLink = true }) {
   return (
     <>
       <section id="mobilador" className="mobilador-section daid-section" data-companion-section="mobilador" data-companion-side="right">
+        <p className="daid-watermark" aria-hidden="true">DAiD</p>
         <div className="platform-section">
-          <div className="product-heading" data-companion-obstacle>
+          <div className="product-heading" data-companion-obstacle data-reveal>
             <img src={daidLogo} alt="" width="52" height="52" loading="lazy" />
             <div className="daid-title">
               <span className="daid-tagline">{mobilador.tagline}</span>
@@ -33,7 +37,7 @@ export default function MobiladorSection({ language, pageLink = true }) {
             <span><PiWindowsLogoBold aria-hidden="true" /> {mobilador.platform} · v{mobilador.version}</span>
           </div>
           <div className="mobilador-showcase">
-            <div className="mobilador-copy" data-companion-obstacle>
+            <div className="mobilador-copy" data-companion-obstacle data-reveal>
               <p className="daid-fullname">{mobilador.fullName}</p>
               <h3>{words.mobileToPc}</h3>
               <p>{words.mobiladorText}</p>
@@ -42,11 +46,11 @@ export default function MobiladorSection({ language, pageLink = true }) {
               </ul>
               <ul className="mobilador-profiles">{text.mobiladorProfiles.map((feature) => <li key={feature}><PiCheckBold aria-hidden="true" />{feature}</li>)}</ul>
               <div className="daid-actions">
-                <a className="btn primary" href={mobilador.downloadUrl} download><PiDownloadSimpleBold aria-hidden="true" />{text.mobiladorShowcaseCta}</a>
-                <a className="btn secondary" href="#descargas">{daid.howTo}</a>
+                <a className="btn primary cut" href={mobilador.downloadUrl} download><PiDownloadSimpleBold aria-hidden="true" /><span><BrandText>{text.mobiladorShowcaseCta}</BrandText></span></a>
+                <a className="btn ghost cut" href="#descargas">{daid.howTo}</a>
               </div>
             </div>
-            <div className="product-preview" data-companion-obstacle>
+            <div className="product-preview" data-companion-obstacle data-reveal>
               <div className="preview-tabs" role="tablist" aria-label={mobilador.name}>
                 {words.screenTabs.map((label, index) => <button type="button" role="tab" key={index} id={`screen-tab-${index}`}
                   aria-controls="mobilador-screen" aria-selected={screen === index} tabIndex={screen === index ? 0 : -1}
@@ -55,7 +59,7 @@ export default function MobiladorSection({ language, pageLink = true }) {
                     if (next !== null) { e.preventDefault(); setScreen(next); document.getElementById(`screen-tab-${next}`)?.focus() }
                   }} onClick={() => { setScreen(index); reactCompanion('CHANGE') }}>{label}</button>)}
               </div>
-              <div className="product-screen daid-screen" role="tabpanel" id="mobilador-screen" aria-labelledby={`screen-tab-${screen}`}>
+              <div className="product-screen daid-screen" role="tabpanel" id="mobilador-screen" aria-labelledby={`screen-tab-${screen}`} {...tilt}>
                 <a href={screens[screen]} target="_blank" rel="noreferrer">
                   <img src={screens[screen]} alt={alt[screen]} width="1600" height="1122" loading="lazy" decoding="async" />
                 </a>
@@ -65,8 +69,8 @@ export default function MobiladorSection({ language, pageLink = true }) {
         </div>
       </section>
       <section id="descargas" className="platform-section downloads-section" data-companion-section="descargas" data-companion-side="left">
-        <div className="section-heading"><h2>{words.downloadTitle}</h2><p>{text.downloadsText}</p></div>
-        <article className="release-row" data-companion-obstacle>
+        <div className="section-heading" data-reveal><h2>{words.downloadTitle}</h2><p>{text.downloadsText}</p></div>
+        <article className="release-row" data-companion-obstacle data-reveal>
           <img src={daidLogo} alt="" width="64" height="64" loading="lazy" />
           <div className="release-identity"><h3 className="daid-wordmark" aria-label={mobilador.name}><Wordmark /></h3><p>{text.mobiladorNote}</p>
             <div className="release-links">
@@ -76,9 +80,9 @@ export default function MobiladorSection({ language, pageLink = true }) {
             </div>
           </div>
           <div className="release-version"><span>{words.version}</span><strong>{mobilador.version}</strong></div>
-          <a className="btn primary" href={mobilador.downloadUrl} download><PiDownloadSimpleBold aria-hidden="true" />{text.navDownloadCta}</a>
+          <a className="btn primary cut" href={mobilador.downloadUrl} download><PiDownloadSimpleBold aria-hidden="true" />{text.navDownloadCta}</a>
         </article>
-        <div className="daid-install">
+        <div className="daid-install" data-reveal>
           <h3>{daid.install}</h3>
           <ol>{daid.steps.map((step) => <li key={step}>{step}</li>)}</ol>
           <p className="daid-credits">{daid.credits}</p>

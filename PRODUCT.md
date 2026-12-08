@@ -35,6 +35,10 @@ with natural eyes, proper hands and sneakers, graphite/violet clothing and
 restrained warm accents. Small, secondary and nonintrusive. Licensed professional
 geometry may be adapted with attribution; no reuse of the rejected visual base.
 
+Standing visual preference (2026-12-08): the user chose the gamer category standard
+played straight, at the craft level of playvalorant.com, ff.garena.com, razer.com
+and redmagic.gg, with effects and motion at maximum. Red/blue/black/white brand.
+
 ## Evidence on Hand
 
 Existing Mobilador release URL and real application screenshots in src/assets.
