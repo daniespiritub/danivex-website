@@ -4,6 +4,29 @@ const xAxis = new Vector3(1, 0, 0)
 const yAxis = new Vector3(0, 1, 0)
 const looping = new Set(['IDLE', 'WAITING', 'THINKING', 'BORED', 'SLEEPY', 'MOVE_SIDE'])
 
+// Facial expression per action (morph target weights). Missing targets are simply ignored.
+export const faces = {
+  INTRO: { MouthWide: .8, BrowUp: .7 },
+  WAVE: { BrowUp: .7, Smile: .35, MouthWide: .45 },
+  LOOK: { BrowUp: .45, MouthSmallO: .4 },
+  CURIOUS: { BrowSkeptic: 1, MouthSmirk: .9, Curious: .65 },
+  THINKING: { BrowSkeptic: .7, MouthSmallO: .75, Relaxed: .3 },
+  HAPPY: { MouthWide: 1, BrowUp: .8, Smile: .55 },
+  CELEBRATE: { MouthWide: 1, BrowUp: 1, Smile: .45 },
+  SURPRISED: { MouthO: 1, BrowUp: 1 },
+  BORED: { MouthFrown: .6, BrowSad: .6, Relaxed: .8, Sleepy: .2 },
+  SLEEPY: { MouthSmallO: .45, BrowSad: .3, Sleepy: .95 },
+  RETURN: { MouthWide: .6, BrowUp: .7 },
+  POINT_LEFT: { BrowUp: .5, MouthSmirk: .3 },
+  POINT_RIGHT: { BrowUp: .5, MouthSmirk: .3 },
+  MOVE_SIDE: { MouthSmirk: .4 },
+}
+// Seconds of lip movement at the start of an action (the speech bubble shows the words).
+export const talkTime = { WAVE: 1.3, RETURN: .8, POINT_LEFT: .9, POINT_RIGHT: .9, HAPPY: .7, CELEBRATE: .8, CURIOUS: .5, SURPRISED: .3 }
+const visemes = ['MouthOpen', 'MouthE', 'MouthO', 'MouthOpen', 'MouthWide', 'MouthE', null, 'MouthOpen']
+const mouthNames = ['MouthOpen', 'MouthO', 'MouthWide', 'MouthE', 'MouthFrown', 'MouthSmirk', 'MouthSmallO']
+const faceNames = ['Blink', 'Smile', 'Curious', 'Sleepy', 'Relaxed', 'BrowUp', 'BrowSad', 'BrowAngry', 'BrowSkeptic', ...mouthNames]
+
 export function disposeCharacter(root) {
   const geometries = new Set()
   const materials = new Set()
@@ -50,6 +73,11 @@ export function createCharacterRuntime(gltf, asset) {
   const yaw = new Quaternion()
   model.traverse((object) => {
     if (object.morphTargetDictionary) face.push(object)
+    // Anime convention: eyebrows stay visible over the fringe.
+    if (object.isMesh && /^Brow/.test(object.name)) {
+      object.renderOrder = 10
+      for (const material of [object.material].flat()) material.depthTest = false
+    }
     if (object.isBone && /DEF-(Head|Eye[._]?[LR])$/.test(object.name)) {
       gaze.push({ bone: object, base: object.quaternion.clone() })
     }
@@ -60,6 +88,8 @@ export function createCharacterRuntime(gltf, asset) {
   let lookX = 0
   let lookY = 0
   let disposed = false
+  let actionStart = 0
+  let faceAction = null
   return {
     root,
     update({ delta, action, pointer = { x: 0, y: 0 }, motion }) {
@@ -94,21 +124,26 @@ export function createCharacterRuntime(gltf, asset) {
         offset.copy(parentWorld).invert().multiply(yaw).multiply(pitch).multiply(parentWorld)
         bone.quaternion.premultiply(offset)
       }
+      if (action !== faceAction) { faceAction = action; actionStart = elapsed }
       const cycle = elapsed % 5.7
       const blink = cycle > 4.45 && cycle < 4.65 ? Math.sin((cycle - 4.45) / .2 * Math.PI) : 0
-      const targets = {
-        Blink: action === 'SLEEPY' ? 0 : blink,
-        Smile: ['HAPPY', 'CELEBRATE', 'WAVE'].includes(action) ? .5 : 0,
-        Surprised: action === 'SURPRISED' ? .9 : 0,
-        Curious: ['CURIOUS', 'THINKING'].includes(action) ? .65 : 0,
-        Sleepy: action === 'SLEEPY' ? .95 : action === 'BORED' ? .2 : 0,
-        Relaxed: action === 'THINKING' ? .95 : action === 'BORED' ? .8 : 0,
+      const targets = Object.fromEntries(faceNames.map((name) => [name, 0]))
+      Object.assign(targets, faces[action] || {})
+      targets.Blink = action === 'SLEEPY' ? 0 : blink
+      const talking = elapsed - actionStart
+      if (talking < (talkTime[action] || 0)) {
+        for (const name of mouthNames) targets[name] = 0
+        const syllable = Math.floor(talking / .11)
+        const shape = visemes[(syllable * 5 + 3) % visemes.length]
+        if (shape) targets[shape] = .65 + .35 * ((syllable * 7) % 3) / 2
       }
       if (motion) {
         for (const mesh of face) {
           for (const [name, target] of Object.entries(targets)) {
             const index = mesh.morphTargetDictionary[name]
-            if (index !== undefined) mesh.morphTargetInfluences[index] = MathUtils.damp(mesh.morphTargetInfluences[index], target, name === 'Blink' ? 36 : 7, dt)
+            if (index === undefined) continue
+            const rate = name === 'Blink' ? 36 : name.startsWith('Mouth') ? 28 : 10
+            mesh.morphTargetInfluences[index] = MathUtils.damp(mesh.morphTargetInfluences[index], target, rate, dt)
           }
         }
       }

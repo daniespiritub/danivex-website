@@ -6,6 +6,33 @@ import './companion.css'
 
 const Renderer = lazy(() => import('./CompanionRenderer.jsx'))
 
+// Short lines the character "says" (the mouth moves while the bubble is up).
+const lines = {
+  es: { WAVE: ['¡Hola! Soy DaniVex', '¡Hey! ¿Qué tal?', '¡Hola, crack!'], RETURN: ['¡Volví!', '¡Ya estoy aquí!'],
+    POINT_LEFT: ['¡Mira esto!', '¡Por aquí!'], POINT_RIGHT: ['¡Mira esto!', '¡Por aquí!'], HAPPY: ['¡Genial!', '¡Me encanta!'],
+    CELEBRATE: ['¡Listo! ¡Eso es!', '¡Excelente!'], CURIOUS: ['¿Hmm?', '¿Y eso?'], SURPRISED: ['¡Wow!', '¡Uy!'],
+    THINKING: ['Déjame pensar…', 'Hmm…'], SLEEPY: ['Zzz…'] },
+  pt: { WAVE: ['Oi! Eu sou o DaniVex', 'E aí, tudo bem?'], RETURN: ['Voltei!', 'Tô aqui!'],
+    POINT_LEFT: ['Olha isso!', 'Por aqui!'], POINT_RIGHT: ['Olha isso!', 'Por aqui!'], HAPPY: ['Demais!', 'Adorei!'],
+    CELEBRATE: ['Pronto! Isso aí!', 'Excelente!'], CURIOUS: ['Hmm?', 'E isso?'], SURPRISED: ['Uau!', 'Opa!'],
+    THINKING: ['Deixa eu pensar…', 'Hmm…'], SLEEPY: ['Zzz…'] },
+  en: { WAVE: ["Hi! I'm DaniVex", 'Hey! How’s it going?'], RETURN: ["I'm back!", 'Here I am!'],
+    POINT_LEFT: ['Check this out!', 'Over here!'], POINT_RIGHT: ['Check this out!', 'Over here!'], HAPPY: ['Awesome!', 'Love it!'],
+    CELEBRATE: ['Done! Nice!', 'Excellent!'], CURIOUS: ['Hmm?', "What's that?"], SURPRISED: ['Wow!', 'Whoa!'],
+    THINKING: ['Let me think…', 'Hmm…'], SLEEPY: ['Zzz…'] },
+}
+
+function useSpeech(action, revision, enabled, lang) {
+  const [expired, setExpired] = useState(-1)
+  const options = enabled ? (lines[lang] || lines.en)[action] : null
+  useEffect(() => {
+    if (!options) return undefined
+    const timer = window.setTimeout(() => setExpired(revision), action === 'THINKING' || action === 'SLEEPY' ? 3200 : 2300)
+    return () => window.clearTimeout(timer)
+  }, [action, revision, options])
+  return options && expired !== revision ? { text: options[revision % options.length], key: revision } : null
+}
+
 class CompanionBoundary extends Component {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
@@ -31,6 +58,8 @@ function Companion() {
   }, [])
 
   const docked = position.mode === 'dock'
+  const speech = useSpeech(state.action, state.revision,
+    state.started && !docked && position.mode !== 'hidden' && !preferences.minimized && !unavailable, lang)
   const hidden = position.mode === 'hidden'
   const paused = Boolean(preferences.paused || reduced)
   function toggle(key) { setPreferences((current) => ({ ...current, [key]: !current[key] })) }
@@ -62,6 +91,7 @@ function Companion() {
           </div>
         </>
       )}
+      {speech && <div key={speech.key} className="companion-bubble" aria-hidden="true">{speech.text}</div>}
       <div className="companion-stage" style={{ display: docked ? 'none' : undefined }}>
         {ready && !unavailable && !preferences.minimized && (
           <Suspense fallback={null}>

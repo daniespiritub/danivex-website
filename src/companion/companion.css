@@ -30,3 +30,18 @@
   .danivex-companion[data-travel] { transition: none; }
   .danivex-companion[data-mode="floating"] .companion-stage { animation: none; }
 }
+
+/* Speech bubble: the character "says" a short line while its mouth moves. */
+.companion-bubble {
+  position: absolute; z-index: 3; top: 4%; right: 64%; max-width: 15rem; width: max-content;
+  padding: .5rem .8rem; border-radius: 1rem 1rem .25rem 1rem; pointer-events: none;
+  background: #fff; color: #0b0b10; font: 700 .9rem/1.25 var(--font-body, system-ui, sans-serif);
+  box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .35); transform-origin: 100% 100%;
+  animation: companion-bubble-pop .34s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.companion-bubble::after {
+  content: ''; position: absolute; right: -.35rem; bottom: .1rem; width: .9rem; height: .9rem;
+  background: inherit; clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+@keyframes companion-bubble-pop { from { opacity: 0; transform: scale(.4) translateY(.5rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .companion-bubble { animation: none; } }
