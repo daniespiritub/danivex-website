@@ -42,10 +42,9 @@ and redmagic.gg, with effects and motion at maximum. Red/blue/black/white brand.
 ## Evidence on Hand
 
 Existing Mobilador release URL and real application screenshots in src/assets.
-Existing community/social links and public-data scanner. The new rigged character
-is a DaniVex adaptation of Blender Studio Snow v4 (CC BY 4.0), with attribution,
-73 bones, 14 animation clips and six facial morphs. The former placeholder is
-deleted. This is licensed professional source geometry, not an exclusive sculpt.
+Existing community/social links and public-data scanner. The rigged character is
+the DaniVex chibi built from the DaniVex concept art: painted face, eyelids that
+blink, 21 bones and 14 animation clips. The Snow-based character it replaced is deleted.
 
 ## Accessibility & Inclusion
 

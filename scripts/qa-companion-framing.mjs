@@ -56,7 +56,7 @@ try {
       if (local) await context.route('**/api/visits', route => route.fulfill({ json: { ok: true, count: 440 } }))
       const page = await context.newPage()
       let modelRequests = 0
-      page.on('request', request => { if (request.url().includes('/companion/DaniVexCharacter.glb')) modelRequests++ })
+      page.on('request', request => { if (request.url().includes('/companion/DaniVexChibi.glb')) modelRequests++ })
       page.on('pageerror', error => errors.push(error.message))
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
       page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(base)) errors.push(`${response.status()} ${response.url()}`) })
