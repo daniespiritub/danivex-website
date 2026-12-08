@@ -14,7 +14,7 @@ function Wordmark() {
   return <>DA<span className="daid-wordmark-ai">i</span>D</>
 }
 
-export default function MobiladorSection({ language }) {
+export default function MobiladorSection({ language, pageLink = true }) {
   const [screen, setScreen] = useState(0)
   const text = copy[language]
   const words = platformCopy[language]
@@ -72,6 +72,7 @@ export default function MobiladorSection({ language }) {
             <div className="release-links">
               <a href={mobilador.releaseUrl} target="_blank" rel="noreferrer">{words.release} <PiArrowUpRightBold aria-hidden="true" /></a>
               <a href={mobilador.kofiUrl} target="_blank" rel="noreferrer"><PiCoffeeBold aria-hidden="true" /> {daid.kofi}</a>
+              {pageLink && <a href="/daid">{daid.faqLink} <PiArrowUpRightBold aria-hidden="true" /></a>}
             </div>
           </div>
           <div className="release-version"><span>{words.version}</span><strong>{mobilador.version}</strong></div>

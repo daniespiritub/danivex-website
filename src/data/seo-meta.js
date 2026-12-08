@@ -5,24 +5,55 @@
   <head> correcto por ruta en HTML estatico para los scrapers sociales sin JS).
 */
 
+import { daidFaq } from './daid-faq.js'
+import { mobilador, socialLinks } from './ecosystem.js'
+
 export const SITE = 'https://danivex.com'
 export const OG_IMAGE = `${SITE}/preview.png`
+
+
+// ---- Datos estructurados (JSON-LD) para Google -------------------------------
+const ORG_ID = `${SITE}/#organization`
+const ORGANIZATION = {
+  '@type': 'Organization', '@id': ORG_ID, name: 'DaniVex', url: `${SITE}/`, logo: `${SITE}/icon-512.png`,
+  sameAs: [socialLinks.discord, socialLinks.instagram, socialLinks.tiktokMain, socialLinks.tiktokSecond, 'https://www.youtube.com/@mdanivex', 'https://github.com/daniespiritub'],
+}
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'DaniVex', inLanguage: 'es', publisher: { '@id': ORG_ID } }
+const FREE = { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes })
+const breadcrumb = (name, path) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'DaniVex', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name, item: SITE + path },
+  ],
+})
+const guide = (meta, name) => graph(
+  { '@type': 'TechArticle', headline: meta.title.replace(/ \| DaniVex$/, ''), description: meta.description, url: SITE + meta.path, inLanguage: 'es', author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } },
+  breadcrumb(name, meta.path), ORGANIZATION,
+)
 
 export const SEO = {
   privacy: { title: 'Privacidad | DaniVex', description: 'Cómo DaniVex trata los datos del sitio, las cuentas, el Player Scanner y el asistente.', path: '/privacy' },
   account: { title: 'Tu cuenta | DaniVex', description: 'Gestiona tus favoritos, configuraciones y preferencias de DaniVex.', path: '/account', noindex: true },
   admin: { title: 'Admin | DaniVex', description: 'Panel de administración de la plataforma DaniVex.', path: '/admin', noindex: true },
   home: {
-    title: 'DaniVex - Sensibilidad Free Fire, Player Scanner y DAiD',
+    title: 'Sensibilidad Free Fire, Player Scanner y DAiD | DaniVex',
     description:
-      'Ajusta tu sensibilidad Free Fire, consulta jugadores por UID y conecta tu Android al PC con DAiD. Herramientas para gamers.',
+      'Genera tu sensibilidad de Free Fire para tu celular, busca jugadores por UID, juega en PC con DAiD (antes Mobilador) y rootea tu RedMagic gratis.',
     path: '/',
   },
   playerScanner: {
     title: 'Player Scanner - Busca jugadores de Free Fire por UID | DaniVex',
     description:
-      'Busca cualquier jugador de Free Fire por UID y consulta su informacion publica: nickname, region, nivel, rangos, clan, outfit e historial de cambios. Gratis y sin registro.',
+      'Busca cualquier jugador de Free Fire por UID y consulta su información pública: nickname, región, nivel, rangos, clan, outfit e historial de cambios. Gratis y sin registro.',
     path: '/player-scanner',
+  },
+  daid: {
+    title: 'DAiD (antes DaniVex Mobilador) - Juega Free Fire en PC | DaniVex',
+    description:
+      'Descarga gratis DAiD 1.1.0: espejo de tu Android en Windows hasta 120 fps y mapeo de teclado y mouse para Free Fire. El sucesor de DaniVex Mobilador.',
+    path: '/daid',
   },
   redmagicRootIndex: {
     title: 'Root RedMagic gratis - 11 Pro y 10S Pro | DaniVex',
@@ -49,10 +80,32 @@ export const SEO = {
   },
 }
 
+SEO.home.jsonLd = graph(
+  ORGANIZATION, WEBSITE,
+  { '@type': 'WebApplication', name: 'Sensibilidad Free Fire DaniVex', url: `${SITE}/#sensibilidad`, applicationCategory: 'GameApplication', operatingSystem: 'Android, iOS', inLanguage: 'es', offers: FREE, publisher: { '@id': ORG_ID },
+    description: 'Generador de sensibilidad para Free Fire y Free Fire MAX según tu celular, tu perfil de juego y tus FPS.' },
+)
+SEO.playerScanner.jsonLd = graph(
+  { '@type': 'WebApplication', name: 'Player Scanner DaniVex', url: `${SITE}/player-scanner`, applicationCategory: 'GameApplication', operatingSystem: 'Web', inLanguage: 'es', offers: FREE, publisher: { '@id': ORG_ID }, description: SEO.playerScanner.description },
+  breadcrumb('Player Scanner', '/player-scanner'), ORGANIZATION,
+)
+SEO.daid.jsonLd = graph(
+  { '@type': 'SoftwareApplication', name: 'DAiD', alternateName: ['DaniVex Mobilador', mobilador.fullName], url: `${SITE}/daid`,
+    applicationCategory: 'GameApplication', operatingSystem: 'Windows 7 SP1, Windows 8, Windows 10, Windows 11 (64 bits)',
+    softwareVersion: mobilador.version, fileSize: '52MB', downloadUrl: mobilador.downloadUrl, installUrl: mobilador.downloadUrl,
+    description: SEO.daid.description, image: `${SITE}/icon-512.png`, offers: FREE, publisher: { '@id': ORG_ID }, author: { '@id': ORG_ID } },
+  { '@type': 'FAQPage', mainEntity: daidFaq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  breadcrumb('DAiD', '/daid'), ORGANIZATION,
+)
+SEO.redmagicRootIndex.jsonLd = guide(SEO.redmagicRootIndex, 'Root RedMagic')
+SEO.redmagicRoot.jsonLd = guide(SEO.redmagicRoot, 'Root RedMagic 11 Pro')
+SEO.redmagicRoot10sPro.jsonLd = guide(SEO.redmagicRoot10sPro, 'Root RedMagic 10S Pro')
+
 // Rutas que se prerenderizan a HTML estatico propio en build (excluye home, que
 // ya es el index.html por defecto, y notFound, que no tiene URL fija).
 export const PRERENDER_ROUTES = [
   { out: 'player-scanner.html', meta: SEO.playerScanner },
+  { out: 'daid.html', meta: SEO.daid },
   { out: 'privacy.html', meta: SEO.privacy },
   { out: 'account.html', meta: SEO.account },
   { out: 'admin.html', meta: SEO.admin },

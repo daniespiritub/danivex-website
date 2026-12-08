@@ -13,6 +13,7 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage.jsx'))
 const RootRedMagic11Pro = lazy(() => import('./pages/RootRedMagic11Pro.jsx'))
 const RootRedMagic10SPro = lazy(() => import('./pages/RootRedMagic10SPro.jsx'))
 const RootRedMagicIndex = lazy(() => import('./pages/RootRedMagicIndex.jsx'))
+const DaidPage = lazy(() => import('./pages/DaidPage.jsx'))
 const AssistantWidget = lazy(() => import('./account/AssistantWidget.jsx'))
 // Admin-only bundle: lazy so it never ships in the public/critical path.
 const AdminPage = lazy(() => import('./account/AdminPage.jsx'))
@@ -35,6 +36,7 @@ function resolveRoute(pathname) {
   if (LEGACY_SCANNER_PATHS.has(path)) return 'legacyScanner'
   if (path === '/player-scanner') return 'player'
   if (path === '/privacy') return 'privacy'
+  if (path === '/daid') return 'daid'
   if (path === '/root-redmagic') return 'redmagicRootIndex'
   if (path === '/root-redmagic-11-pro') return 'redmagicRoot'
   if (path === '/root-redmagic-10s-pro') return 'redmagicRoot10sPro'
@@ -58,6 +60,7 @@ function App() {
         : route === 'account' ? { ...SEO.account, path: window.location.pathname }
         : route === 'privacy' ? SEO.privacy
         : route === 'player' ? SEO.playerScanner
+        : route === 'daid' ? SEO.daid
         : route === 'redmagicRootIndex' ? SEO.redmagicRootIndex
         : route === 'redmagicRoot' ? SEO.redmagicRoot
         : route === 'redmagicRoot10sPro' ? SEO.redmagicRoot10sPro
@@ -72,7 +75,7 @@ function App() {
   return (
     <AccountProvider>
       <Suspense fallback={<div className="page-loading" role="status">DaniVex</div>}>
-        {route === 'admin' ? <AdminPage /> : route === 'account' ? <AccountPage /> : route === 'privacy' ? <PrivacyPage /> : route === 'player' ? <PlayerScanner /> : route === 'redmagicRootIndex' ? <RootRedMagicIndex /> : route === 'redmagicRoot' ? <RootRedMagic11Pro /> : route === 'redmagicRoot10sPro' ? <RootRedMagic10SPro /> : <HomePage />}
+        {route === 'admin' ? <AdminPage /> : route === 'account' ? <AccountPage /> : route === 'privacy' ? <PrivacyPage /> : route === 'player' ? <PlayerScanner /> : route === 'daid' ? <DaidPage /> : route === 'redmagicRootIndex' ? <RootRedMagicIndex /> : route === 'redmagicRoot' ? <RootRedMagic11Pro /> : route === 'redmagicRoot10sPro' ? <RootRedMagic10SPro /> : <HomePage />}
       </Suspense>
       {['home', 'player'].includes(route) && <DaniVexCompanion />}
       <OptionalAssistant />
