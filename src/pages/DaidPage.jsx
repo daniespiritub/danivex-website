@@ -10,7 +10,7 @@ export default function DaidPage() {
   return (
     <>
       <SiteNav scanner skipTarget="main-content" />
-      <main id="main-content" className="daid-page">
+      <main id="main-content" className="daid-page platform-page">
         <header className="platform-section daid-page-hero">
           <p className="daid-page-eyebrow">Programa gratis para Windows · antes DaniVex Mobilador</p>
           <h1>DAiD: juega Free Fire en el PC con tu Android</h1>

@@ -6,6 +6,8 @@ import PlatformHero from '../components/home/PlatformHero.jsx'
 import ToolsSection from '../components/home/ToolsSection.jsx'
 import MobiladorSection from '../components/home/MobiladorSection.jsx'
 import CommunitySection from '../components/home/CommunitySection.jsx'
+import Marquee from '../components/home/Marquee.jsx'
+import { useReveal } from '../hooks/useReveal.js'
 import { platformCopy } from '../data/ecosystem.js'
 import { reactCompanion } from '../companion/config.js'
 import {
@@ -81,6 +83,7 @@ async function fetchVisitCount(method) {
 
 function HomePage() {
   const [language, setLanguage] = useState(getPreferredLanguage)
+  useReveal([language])
   const [devicePlatform, setDevicePlatform] = useState('android')
   const [catalogDevices, setCatalogDevices] = useState(devices)
   const [isCatalogLoading, setIsCatalogLoading] = useState(false)
@@ -293,14 +296,15 @@ function HomePage() {
 
       <main id="main-content">
       <PlatformHero language={language} />
+      <Marquee language={language} />
 
       <section id="sensibilidad" className="tool-section" data-companion-section="sensibilidad" data-companion-side="right">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <h2>{text.toolTitle}</h2>
           <p>{text.toolText}</p>
         </div>
 
-        <div className="senselab" data-companion-obstacle>
+        <div className="senselab" data-companion-obstacle data-reveal>
           <div className="tool-panel device-panel">
             <div className="panel-head">
               <div className="panel-head-title">

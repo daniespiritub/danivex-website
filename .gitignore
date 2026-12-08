@@ -34,3 +34,9 @@ dist-ssr
 # Local browser verification artifacts
 .qa/
 scripts/companion/__pycache__/
+
+# Impeccable: local review captures and decision-page state
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/config.local.json
