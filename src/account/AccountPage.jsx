@@ -10,7 +10,7 @@ import HandleField from './HandleField.jsx'
 import './account.css'
 
 const sections = [ ['overview', PiHouseBold], ['favorites', PiHeartBold], ['saved', PiBookmarkSimpleBold], ['downloads', PiDownloadSimpleBold], ['activity', PiClockCounterClockwiseBold], ['assistant', PiChatCircleDotsBold], ['support', PiLifebuoyBold], ['settings', PiGearBold] ]
-const resourceLabels = { sensitivity: 'Sensibilidad FF', scanner: 'Player Scanner', mobilador: 'DaniVex Mobilador' }
+const resourceLabels = { sensitivity: 'Sensibilidad FF', scanner: 'Player Scanner', mobilador: 'DAiD' }
 const resourceLinks = { sensitivity: '/#sensibilidad', scanner: '/player-scanner', mobilador: '/#mobilador' }
 
 export default function AccountPage() {
