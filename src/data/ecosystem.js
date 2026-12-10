@@ -7,15 +7,13 @@ export const socialLinks = {
 }
 
 // Only published product facts live here; optional future release fields may
-// include size, publishedAt, requirements and changelogUrl.
-// sha256 must be the `digest` GitHub shows for DAiD-Setup.exe in this release.
+// include size, publishedAt, sha256, requirements and changelogUrl.
 export const mobilador = {
   id: 'mobilador', name: 'DAiD', fullName: "Daniel's Artificial Intelligence Dimension", tagline: 'Beyond Reality',
   version: '1.1.2', platform: 'Windows', architecture: '64 bits', size: '52 MB', engine: 'scrcpy 5.0.1',
   downloadUrl: 'https://github.com/daniespiritub/daid/releases/download/v1.1.2/DAiD-Setup.exe',
   releaseUrl: 'https://github.com/daniespiritub/daid/releases/tag/v1.1.2',
   kofiUrl: 'https://ko-fi.com/s/bc137d7f4a',
-  sha256: '28b3186611eba643dcc1324733f90ecadd4e1359d40c93f5e2a4033d6741d1b6',
 }
 
 export const tools = [
@@ -52,7 +50,6 @@ export const platformCopy = {
       steps: ['Descarga DAiD-Setup.exe y ábrelo. Si Windows muestra «Windows protegió tu PC», pulsa «Más información» y luego «Ejecutar de todas formas».',
         'En el teléfono activa las Opciones de desarrollador y la Depuración USB, y conéctalo con el cable.',
         'Abre DAiD, elige un perfil y pulsa Iniciar.'],
-      shaLabel: 'SHA-256 de DAiD-Setup.exe', shaHint: 'Para comprobar que tu archivo es el original, abre PowerShell en la carpeta de la descarga, escribe Get-FileHash DAiD-Setup.exe y compara el resultado con este código.', shaCopy: 'Copiar', shaCopied: 'Copiado',
       credits: 'DAiD es un proyecto independiente de DaniVex. Usa scrcpy (licencia Apache 2.0) como motor de video, sin modificarlo.' },
   },
   pt: { purpose: 'Ferramentas para gamers.', hero: 'Ajuste sua sensibilidade. Explore jogadores. Leve seu Android ao PC. Tudo na DaniVex.',
@@ -70,7 +67,6 @@ export const platformCopy = {
       steps: ['Baixe o DAiD-Setup.exe e abra. Se o Windows mostrar «O Windows protegeu o computador», clique em «Mais informações» e depois em «Executar assim mesmo».',
         'No celular, ative as Opções do desenvolvedor e a Depuração USB e conecte o cabo.',
         'Abra o DAiD, escolha um perfil e clique em Iniciar.'],
-      shaLabel: 'SHA-256 do DAiD-Setup.exe', shaHint: 'Para conferir se o seu arquivo é o original, abra o PowerShell na pasta do download, digite Get-FileHash DAiD-Setup.exe e compare o resultado com este código.', shaCopy: 'Copiar', shaCopied: 'Copiado',
       credits: 'O DAiD é um projeto independente da DaniVex. Usa o scrcpy (licença Apache 2.0) como motor de vídeo, sem modificá-lo.' },
   },
   en: { purpose: 'Tools for gamers.', hero: 'Tune your sensitivity. Explore players. Bring your Android to PC. All in DaniVex.',
@@ -88,7 +84,6 @@ export const platformCopy = {
       steps: ['Download DAiD-Setup.exe and open it. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”.',
         'On your phone, enable Developer options and USB debugging, then plug in the cable.',
         'Open DAiD, pick a profile and press Start.'],
-      shaLabel: 'SHA-256 of DAiD-Setup.exe', shaHint: 'To check that your file is the original, open PowerShell in your download folder, type Get-FileHash DAiD-Setup.exe and compare the result with this code.', shaCopy: 'Copy', shaCopied: 'Copied',
       credits: 'DAiD is an independent DaniVex project. It uses scrcpy (Apache 2.0 license) as its video engine, unmodified.' },
   },
 }
