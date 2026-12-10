@@ -56,7 +56,7 @@ export const SEO = {
   daid: {
     title: 'DAiD (antes DaniVex Mobilador) - Juega Free Fire en PC | DaniVex',
     description:
-      'Descarga gratis DAiD 1.1.1: espejo de tu Android en Windows hasta 120 fps y mapeo de teclado y mouse para Free Fire. El sucesor de DaniVex Mobilador.',
+      'Descarga gratis DAiD 1.1.2: espejo de tu Android en Windows hasta 120 fps y mapeo de teclado y mouse para Free Fire. El sucesor de DaniVex Mobilador.',
     path: '/daid',
   },
   redmagicRootIndex: {
