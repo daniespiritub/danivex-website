@@ -117,7 +117,8 @@ export function buildResponse(uid, profile, cacheHit) {
     regionCountry: profile.region || 'SAC',
 
     creationDate: profile.creationDate || '',
-    lastLogin: profile.lastLogin || '',
+    // Data minimisation: last login and signature (bio) are never served.
+    lastLogin: '',
     accountAge: profile.accountAge || '',
     verified: profile.verified,
 
@@ -135,7 +136,7 @@ export function buildResponse(uid, profile, cacheHit) {
     clanMembers: profile.clanMembers || '',
     clanLeader: profile.clanLeader || '',
 
-    bio: profile.bio || '',
+    bio: '',
     skinStatus: profile.skinStatus || '',
     skinError: profile.skinError || '',
     avatar: avatarRes.url,

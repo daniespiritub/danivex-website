@@ -27,8 +27,13 @@ function transport({ status = 200, headers = { 'content-type': 'image/png' }, ch
 test('Scanner proxies only exact trusted profile image URLs, including old cached profiles', () => {
   assert.equal(scannerProfileImage(source), `/api/profile-image?asset=${asset}`)
   assert.equal(scannerProfileImage(''), '')
+  assert.equal(scannerProfileImage('https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/902033014.png'),
+    '/api/profile-image?icon=902033014.png')
+  assert.equal(scannerProfileImage('https://www.freefiremania.com.br/images/passes-badges/BP_60.png'), '/api/profile-image?badge=BP_60.png')
   for (const value of [
-    'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/902033014.png',
+    'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/abc.png',
+    'https://cdn.jsdelivr.net/gh/other/repo@main/PNG/902033014.png',
+    'https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/902033014.png?x=1',
     'https://www.freefiremania.com.br.evil.test/images/itens/x.png',
     'https://evil.test/www.freefiremania.com.br/images/itens/x.png',
     'https://www.freefiremania.com.br@evil.test/images/itens/x.png',
@@ -58,6 +63,7 @@ test('image socket DNS pins checked addresses and rejects mixed/private answers'
   assert.deepEqual(await lookupResult(valid), ['104.21.1.1', 4])
   assert.deepEqual(await lookupResult(valid, PROFILE_IMAGE_HOST, { all: true }), [[{ address: '104.21.1.1', family: 4 }]])
   await assert.rejects(lookupResult(valid, 'localhost'), /host_denied/)
+  assert.deepEqual(await lookupResult(valid, 'cdn.jsdelivr.net'), ['104.21.1.1', 4])
   for (const records of [[], [{ address: '127.0.0.1', family: 4 }],
     [{ address: '104.21.1.1', family: 4 }, { address: '10.0.0.1', family: 4 }],
     [{ address: '::ffff:104.21.1.1', family: 6 }]]) {
@@ -143,7 +149,8 @@ async function invoke(url, method = 'GET', dependencies = {}) {
 
 test('image handler validates query and methods before fetching or rate limiting', async () => {
   const blocked = { download: () => assert.fail('must not fetch'), limit: () => assert.fail('must not count') }
-  for (const query of ['', '?url=https://evil.test', '?asset=../x.png', `?asset=${asset}&asset=${asset}`, `?asset=${asset}&url=x`]) {
+  for (const query of ['', '?url=https://evil.test', '?asset=../x.png', '?icon=../x.png', '?icon=abc.png', '?__proto__=1.png',
+    `?icon=1.png&asset=${asset}`, `?asset=${asset}&asset=${asset}`, `?asset=${asset}&url=x`]) {
     assert.equal((await invoke(`/api/profile-image${query}`, 'GET', blocked)).code, 400)
   }
   assert.equal((await invoke(`/api/profile-image?asset=${asset}`, 'POST', blocked)).code, 405)
@@ -173,4 +180,31 @@ test('image rate limit stops upstream traffic with Retry-After', async () => {
   assert.equal(result.code, 429)
   assert.equal(result.headers['Retry-After'], '42')
   assert.equal(result.headers['Cache-Control'], 'no-store')
+})
+
+test('icon source fetches only the fixed jsDelivr catalogue path', async () => {
+  const result = await fetchProfileImage('902033014.png', { kind: 'icon', transport: transport({ inspect(options) {
+    assert.equal(options.hostname, 'cdn.jsdelivr.net')
+    assert.equal(options.path, '/gh/ShahGCreator/icon@main/PNG/902033014.png')
+  } }) })
+  assert.ok(result.equals(png))
+  await assert.rejects(fetchProfileImage(asset, { kind: 'icon', transport: transport() }), /name_denied/)
+  await assert.rejects(fetchProfileImage('1.png', { kind: 'constructor', transport: transport() }), /source_denied/)
+  let seen
+  const res = { headers: {}, setHeader(k, v) { this.headers[k] = v }, status(code) { this.code = code; return this }, end() { return this } }
+  await createProfileImageHandler({ download: async (name, options) => { seen = [name, options.kind]; return png }, limit: async () => ({ blocked: false }) })(
+    { url: '/api/profile-image?icon=902033014.png', method: 'GET', headers: {} }, res)
+  assert.equal(res.code, 200)
+  assert.deepEqual(seen, ['902033014.png', 'icon'])
+})
+
+test('WebP catalogue icons are accepted and served with their real type; other bytes are not', async () => {
+  const { isWebp, imageType } = await import('../api/_lib/profile-image-fetch.js')
+  const webp = Buffer.concat([Buffer.from('RIFF'), Buffer.from([22, 0, 0, 0]), Buffer.from('WEBPVP8 '), Buffer.alloc(18)])
+  assert.equal(isWebp(webp), true)
+  assert.equal(imageType(webp), 'image/webp')
+  assert.equal(imageType(png), 'image/png')
+  assert.equal(imageType(Buffer.from('RIFF....WAVEfmt ' + 'x'.repeat(20))), null)
+  const body = await fetchProfileImage('1.png', { kind: 'icon', transport: transport({ chunks: [webp] }) })
+  assert.ok(body.equals(webp))
 })

@@ -93,7 +93,8 @@ export function normalizeStoredPlayer(uid, profile) {
     regionCode: profile.regionCode || '',
     regionCountry: profile.regionCountry || '',
     creationDate: profile.creationDate || null,
-    lastLogin: profile.lastLogin || null,
+    // Data minimisation: last login and signature (bio) are never stored.
+    lastLogin: null,
     accountAge: profile.accountAge || '',
     level: profile.level || '',
     exp: profile.exp || '',
@@ -105,7 +106,7 @@ export function normalizeStoredPlayer(uid, profile) {
     clanLevel: profile.clanLevel || '',
     clanMembers: profile.clanMembers || '',
     clanLeader: profile.clanLeader || '',
-    bio: profile.bio || '',
+    bio: '',
     skinStatus: profile.skinStatus || '',
     skinError: profile.skinError || '',
     avatar: profile.avatar || '',

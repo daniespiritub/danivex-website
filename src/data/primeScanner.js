@@ -153,7 +153,6 @@ export function generateAIAnalysis(playerData) {
   ]
 
   if (playerData.creationDate) details.push(`La cuenta registra fecha de creacion: ${playerData.creationDate}.`)
-  if (playerData.lastLogin) details.push(`Ultimo inicio de sesion publicado: ${playerData.lastLogin}.`)
   if (playerData.level) details.push(`Nivel publicado: ${playerData.level}${playerData.exp ? ` con EXP ${playerData.exp}` : ''}.`)
   if (playerData.likes) details.push(`Tiene ${formatNumber(playerData.likes)} me gusta.`)
 
@@ -300,7 +299,7 @@ export function generatePlayerFromLookup(uid, lookup) {
       : 'UID sin perfil publico',
 
     creationDate: lookup?.creationDate || null,
-    lastLogin: lookup?.lastLogin || null,
+    lastLogin: null,
     accountAge: lookup?.accountAge || 'No disponible',
     verified: lookup?.verified ?? null,
     level: lookup?.level || '',
@@ -346,7 +345,7 @@ export function generatePlayerFromLookup(uid, lookup) {
     stats: lookup?.stats || null,
     clanLeader: lookup?.clanLeader || '',
     providerPrimeLevel: lookup?.primeLevel || '',
-    bio: lookup?.bio || '',
+    bio: '',
     skinStatus: lookup?.skinStatus || '',
     skinError: lookup?.skinError || '',
 

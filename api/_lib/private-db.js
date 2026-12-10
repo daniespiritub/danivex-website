@@ -7,8 +7,8 @@
   MODO 1:
   Si tienes KV/Upstash configurado, lee y guarda ahi.
 
-  MODO 2:
-  Si no tienes KV, usa seedCache en memoria como base inicial.
+  Sin KV no hay cache: no se guardan perfiles de jugadores en el codigo
+  (los perfiles de ejemplo escritos a mano se eliminaron en la auditoria de privacidad).
 */
 
 import { nsKey } from './env-namespace.js'
@@ -20,74 +20,11 @@ import { appendPlayerEvents } from './timeline.js'
 export { stableProfileHash }
 
 const KEY_PREFIX = 'danivex:ffuid:'
-
-const seedCache = {
-  '391832240': {
-    uid: '391832240',
-    nickname: 'MashメAlan',
-    region: 'SAC',
-    regionCode: 'SAC',
-    regionCountry: 'SAC',
-    creationDate: '13 de septiembre de 2018 às 21:35:27',
-    lastLogin: '18 de mayo de 2026 às 19:24:35',
-    accountAge: 'No disponible',
-    level: '82',
-    exp: '8.512.274',
-    likes: 15872,
-    gameVersion: 'OB53',
-    pass: 'NV.52 (Não Pago)',
-    clan: '-',
-    clanId: '',
-    clanLevel: '',
-    clanMembers: '',
-    bio: 'TIKTOK : MASH PRN!',
-    skinStatus: 'Error al cargar skin',
-    skinError: 'Error al cargar la informacion de la skin.',
-    avatar: '',
-    banner: '',
-    diamonds: 0,
-    primeLevel: '',
-    sourceUrl: 'https://www.freefiremania.com.br/cuenta/391832240.html',
-    provider: 'DaniVex Seed Cache',
-    savedAt: '2026-05-19T00:00:00.000Z',
-    updatedAt: '2026-05-19T00:00:00.000Z',
-  },
-  '3430570705': {
-    uid: '3430570705',
-    nickname: '+56 fortuna',
-    region: 'SAC',
-    regionCode: 'SAC',
-    regionCountry: 'SAC',
-    creationDate: '30 de junio de 2021 às 20:29:16',
-    lastLogin: '18 de mayo de 2026 às 21:11:49',
-    accountAge: 'No disponible',
-    level: '78',
-    exp: '3.776.430',
-    likes: 12775,
-    gameVersion: 'OB53',
-    pass: 'NV.04 (Não Pago)',
-    clan: '6.SENFASIS',
-    clanId: '2064548150',
-    clanLevel: '6',
-    clanMembers: '17',
-    bio: 'xile stgo 19',
-    skinStatus: 'Mostrar skin del jugador',
-    skinError: '',
-    avatar: '',
-    banner: '',
-    diamonds: 0,
-    primeLevel: '',
-    sourceUrl: 'https://www.freefiremania.com.br/cuenta/3430570705.html',
-    provider: 'DaniVex Seed Cache',
-    savedAt: '2026-05-19T00:00:00.000Z',
-    updatedAt: '2026-05-19T00:00:00.000Z',
-  },
-}
+// 30 days by default; renewed each time the profile is looked up again.
+export const PROFILE_RETENTION_SECONDS = Math.max(8 * 24 * 3600, Number(process.env.PROFILE_RETENTION_SECONDS) || 30 * 24 * 3600)
 
 // Devuelve SOLO el registro persistido en KV (con lastObservedAt, contentHash,
-// observedCount) o null. A diferencia de getCachedProfile, no cae al seedCache:
-// el read-through necesita distinguir una observacion real almacenada de un
-// seed hardcodeado sin frescura.
+// observedCount) o null.
 export async function getStoredProfile(uid) {
   return getFromKv(normalizeUid(uid))
 }
@@ -101,16 +38,6 @@ export async function getCachedProfile(uid) {
       ...kvProfile,
       cacheHit: true,
       cacheSource: 'DaniVex Private DB',
-    }
-  }
-
-  const seedProfile = seedCache[cleanUid]
-  if (seedProfile) {
-    return {
-      ...seedProfile,
-      uid: cleanUid,
-      cacheHit: true,
-      cacheSource: 'DaniVex Seed Cache',
     }
   }
 
@@ -269,7 +196,8 @@ async function saveToKv(uid, profile) {
 
   try {
     const value = JSON.stringify(profile)
-    const response = await fetch(`${config.url}/set/${encodeURIComponent(nsKey(KEY_PREFIX + uid))}`, {
+    // Storage limitation (GDPR art. 5(1)(e)): a profile nobody looks up again is deleted after the retention period.
+    const response = await fetch(`${config.url}/set/${encodeURIComponent(nsKey(KEY_PREFIX + uid))}?EX=${PROFILE_RETENTION_SECONDS}`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${config.token}`,

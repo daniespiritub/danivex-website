@@ -1,6 +1,7 @@
 import { enforceRateLimit, getClientIp } from './_lib/rate-limit.js'
 import { classifyFetchError, logEvent } from './_lib/log.js'
 import { htmlToText } from './_lib/providers/text-utils.js'
+import { isOptedOut, OPTED_OUT_RESPONSE } from './_lib/opt-out.js'
 
 const REQUEST_TIMEOUT_MS = 3500
 
@@ -16,20 +17,7 @@ const PRIME_REQUIREMENTS = {
   8: 200000,
 }
 
-const KNOWN_PRIME_CACHE = {
-  '279180537': {
-    nickname: 'Árita FF ★',
-    primeLevelNumber: 8,
-    diamonds: 200000,
-    sourceUrl: 'https://freefirejornal.com/es/descubre-tu-nivel-prime-en-free-fire-y-cuantos-diamantes-has-comprado/',
-    rawResult: 'Resultado confirmado visualmente en FreeFireJornal: Prime 8, mas de 200.000 diamantes.',
-  },
-}
-
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 
   if (req.method === 'OPTIONS') return res.status(204).end()
 
@@ -41,6 +29,8 @@ export default async function handler(req, res) {
       error: 'UID requerido',
     })
   }
+
+  if (isOptedOut(uid)) return res.status(404).json({ ...OPTED_OUT_RESPONSE, uid })
 
   const rl = await enforceRateLimit({ ip: getClientIp(req), endpoint: 'free-fire-prime', uid })
   if (rl.blocked) {
@@ -54,13 +44,6 @@ export default async function handler(req, res) {
       retryAfter: rl.retryAfter || 60,
       message: 'Demasiadas consultas seguidas. Espera unos segundos e intenta de nuevo.',
     })
-  }
-
-  const cached = KNOWN_PRIME_CACHE[uid]
-
-  if (cached) {
-    logEvent('ff_prime_lookup', { uid, outcome: 'confirmed', provider: 'known_prime_cache', cache: 'hit' })
-    return res.status(200).json(buildPrimeResponse(uid, cached))
   }
 
   const start = Date.now()

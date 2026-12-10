@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { PRERENDER_ROUTES, SEO, SITE } from './src/data/seo-meta.js'
-import { privacySections } from './src/data/privacy.js'
+import { legalDocHtml } from './src/legal/render.js'
 import { devApi } from './scripts/dev-api.mjs'
 
 // Escapa un valor para usarlo como texto/atributo HTML.
@@ -71,7 +71,8 @@ function prerenderRoutes() {
       for (const route of PRERENDER_ROUTES) {
         let html = withRouteMeta(indexHtml, route.meta)
         if (route.meta.noindex) html = html.replace('</head>', '<meta name="robots" content="noindex, follow"></head>')
-        if (route.meta.path === '/privacy') html = html.replace('<div id="root"></div>', `<div id="root"><main><h1>Privacidad en DaniVex</h1>${privacySections.map((s) => `<section><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`).join('')}<a href="/">DaniVex</a></main></div>`)
+        // Legal pages: full text in the static HTML (readable without JS and by crawlers).
+        if (route.legal) html = html.replace('<div id="root"></div>', `<div id="root">${legalDocHtml(route.legal, 'es')}</div>`)
         writeFileSync(resolve(outDir, route.out), html)
         console.log(`[prerender] dist/${route.out} <- ${route.meta.title}`)
       }

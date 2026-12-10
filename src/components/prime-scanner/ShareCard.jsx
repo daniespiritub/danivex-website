@@ -1,4 +1,5 @@
 import { formatNumber } from '../../data/primeScanner'
+import { scannerProfileImage } from '../../utils/scannerImages.js'
 
 const CARD_CHANGE_PHRASES = {
   LEVEL_UP: 'subio de nivel',
@@ -85,7 +86,7 @@ function ShareCard({ player, events }) {
             >
               {player?.avatar ? (
                 <img
-                  src={player.avatar}
+                  src={scannerProfileImage(player.avatar)}
                   alt={player?.username || 'avatar'}
                   loading="lazy"
                   onError={(event) => {
@@ -174,7 +175,6 @@ function ShareCard({ player, events }) {
           <MiniBox label="UID" value={player?.uid} />
           <MiniBox label="Region" value={player?.region} />
           <MiniBox label="Cuenta creada" value={player?.creationDate} />
-          <MiniBox label="Ultimo login" value={player?.lastLogin} />
           <MiniBox label="Version" value={player?.gameVersion} />
           <MiniBox label="EXP" value={player?.exp} />
           <MiniBox label="Pase Booyah" value={player?.pass} />
@@ -183,40 +183,6 @@ function ShareCard({ player, events }) {
           <MiniBox label="Clan level" value={player?.clanLevel} />
           <MiniBox label="Miembros" value={player?.clanMembers} />
           <MiniBox label="Skin" value={player?.skinStatus} />
-        </div>
-
-        <div
-          style={{
-            marginTop: 12,
-            padding: '12px 14px',
-            borderRadius: 10,
-            background: 'var(--surface-sunken)',
-            border: '1px solid var(--border)',
-          }}
-        >
-          <span
-            style={{
-              display: 'block',
-              marginBottom: 6,
-              fontWeight: 900,
-              color: 'var(--text-muted)',
-              textTransform: 'uppercase',
-              fontSize: 12,
-            }}
-          >
-            Biografia
-          </span>
-
-          <strong
-            style={{
-              lineHeight: 1.4,
-              fontSize: 15,
-              color: 'var(--text)',
-              wordBreak: 'break-word',
-            }}
-          >
-            {player?.bio || 'Sin biografia publica'}
-          </strong>
         </div>
 
         {Array.isArray(events) && events.length > 0 && summarizeChanges(events) && (
@@ -366,7 +332,6 @@ function calculateRarityPercent(player) {
   const diamonds = Number(player?.prime?.diamonds || 0)
   const hasOldDate = hasOldCreationDate(player?.creationDate)
   const hasClan = Boolean(player?.clan && player.clan !== '-')
-  const hasBio = Boolean(player?.bio && String(player.bio).trim())
 
   let score = 0
 
@@ -388,7 +353,6 @@ function calculateRarityPercent(player) {
 
   if (hasOldDate) score += 15
   if (hasClan) score += 5
-  if (hasBio) score += 5
 
   return Math.max(0, Math.min(100, score))
 }

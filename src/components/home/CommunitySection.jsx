@@ -3,6 +3,7 @@ import { PiArrowUpRightBold } from 'react-icons/pi'
 import { platformCopy, socialLinks } from '../../data/ecosystem.js'
 import { copy } from '../../data/copy.js'
 import logo from '../../assets/logo.webp'
+import LegalFooter from '../../legal/LegalFooter.jsx'
 
 export default function CommunitySection({ language }) {
   const text = copy[language]
@@ -34,9 +35,9 @@ export default function CommunitySection({ language }) {
         <nav className="site-footer-links" aria-label={text.nav[0]}>
           <a href="#inicio">{text.nav[0]}</a><a href="#sensibilidad">{text.nav[1]}</a><a href="/player-scanner">{text.primeScanner}</a><a href="/daid">DAiD</a><a href="/root-redmagic">Root RedMagic</a><a href="/root-samsung">Root Samsung</a>
           <a href="/companion/CREDITS.txt" target="_blank" rel="noreferrer">{language === 'en' ? '3D credits' : 'Créditos 3D'}</a>
-          <a href="/privacy">{language === 'en' ? 'Privacy' : language === 'pt' ? 'Privacidade' : 'Privacidad'}</a>
         </nav>
       </footer>
+      <LegalFooter language={language} compact />
     </>
   )
 }

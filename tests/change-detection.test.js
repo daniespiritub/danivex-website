@@ -38,7 +38,8 @@ test('gremio (clanId) => un solo GUILD_CHANGED', () => {
 test('avatar/banner/bio/prime/region', () => {
   assert.deepEqual(types(detectPlayerEvents(base, { ...base, avatar: 'z' })), ['AVATAR_CHANGED'])
   assert.deepEqual(types(detectPlayerEvents(base, { ...base, banner: 'z' })), ['BANNER_CHANGED'])
-  assert.deepEqual(types(detectPlayerEvents(base, { ...base, bio: 'z' })), ['BIO_CHANGED'])
+  // Signature (bio) is not tracked any more (data minimisation).
+  assert.deepEqual(types(detectPlayerEvents(base, { ...base, bio: 'z' })), [])
   assert.deepEqual(types(detectPlayerEvents(base, { ...base, primeLevel: '8' })), ['PRIME_CHANGED'])
   assert.deepEqual(types(detectPlayerEvents(base, { ...base, region: 'BR' })), ['REGION_CHANGED'])
 })

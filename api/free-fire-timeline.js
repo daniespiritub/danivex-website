@@ -8,11 +8,9 @@
 import { enforceIpRateLimit, getClientIp } from './_lib/rate-limit.js'
 import { getPlayerTimeline } from './_lib/timeline.js'
 import { logEvent } from './_lib/log.js'
+import { isOptedOut, OPTED_OUT_RESPONSE } from './_lib/opt-out.js'
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end()
@@ -22,6 +20,8 @@ export default async function handler(req, res) {
   if (!uid) {
     return res.status(400).json({ ok: false, error: 'UID requerido' })
   }
+
+  if (isOptedOut(uid)) return res.status(404).json({ ...OPTED_OUT_RESPONSE, uid })
 
   const ipRl = await enforceIpRateLimit({ ip: getClientIp(req), endpoint: 'free-fire-timeline' })
   if (ipRl.blocked) {
