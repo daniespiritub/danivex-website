@@ -9,6 +9,7 @@ const handlers = {
   '/api/free-fire-prime': () => import('../api/free-fire-prime.js'),
   '/api/free-fire-timeline': () => import('../api/free-fire-timeline.js'),
   '/api/visits': () => import('../api/visits.js'),
+  '/api/profile-image': () => import('../api/profile-image.js'),
 }
 export function devApi() {
   return {

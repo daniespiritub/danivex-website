@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { scannerProfileImage } from '../utils/scannerImages.js'
 import { createPortal } from 'react-dom'
 import { PiArrowClockwiseBold, PiShareNetworkBold, PiCrownBold } from 'react-icons/pi'
 import ShareCard from '../components/prime-scanner/ShareCard'
@@ -274,7 +275,7 @@ function PlayerScanner() {
                 <div className="ps-loadout">
                   {outfit.map((item, i) => (
                     <div className="ps-slot" key={item.id || i} title={`Item ${item.id}`}>
-                      <img src={item.image} alt={`Item equipado ${i + 1}`} loading="lazy" onError={hideSlot} />
+                      <img src={scannerProfileImage(item.image)} alt={`Item equipado ${i + 1}`} loading="lazy" onError={hideSlot} />
                     </div>
                   ))}
                 </div>
@@ -285,7 +286,7 @@ function PlayerScanner() {
 
             {player.petImage && (
               <div className="ps-pet-card">
-                <img className="ps-pet-img" src={player.petImage} alt={player.pet || 'Mascota'} loading="lazy" onError={hideImg} />
+                <img className="ps-pet-img" src={scannerProfileImage(player.petImage)} alt={player.pet || 'Mascota'} loading="lazy" onError={hideImg} />
                 <div className="ps-pet-info">
                   <span className="ps-pet-label">Mascota</span>
                   <span className="ps-pet-name-lg">{player.pet || 'Mascota desconocida'}</span>
@@ -498,14 +499,14 @@ function PlayerCard({ player, outfit, changesCount, onSeeHistory }) {
               <div className="pc-loadout" aria-label="Outfit equipado">
                 {outfit.slice(0, 6).map((item, i) => (
                   <div className="pc-slot" key={item.id || i}>
-                    <img src={item.image} alt={`Item equipado ${i + 1}`} loading="lazy" onError={hideSlot} />
+                    <img src={scannerProfileImage(item.image)} alt={`Item equipado ${i + 1}`} loading="lazy" onError={hideSlot} />
                   </div>
                 ))}
               </div>
             )}
             {player.petImage && (
               <div className="pc-pet" title={player.pet ? `Mascota: ${player.pet}${player.petLevel ? ` (Nv ${player.petLevel})` : ''}` : 'Mascota'}>
-                <img src={player.petImage} alt={player.pet || 'Mascota'} loading="lazy" onError={hideImg} />
+                <img src={scannerProfileImage(player.petImage)} alt={player.pet || 'Mascota'} loading="lazy" onError={hideImg} />
                 {player.pet && <span className="pc-pet-name">{player.pet}</span>}
               </div>
             )}
@@ -708,7 +709,7 @@ function PassCollection({ collection }) {
           <div key={p.id} className={`ps-passcard${p.owned ? ' owned' : ' not-owned'}`}
             aria-label={`${p.name} · ${p.system === 'elite-pass' ? 'Pase de Élite' : 'Pase Booyah'} · ${p.owned ? 'Adquirido' : 'No adquirido'}`}>
             <div className="ps-passcard-img">
-              <img src={p.image} alt="" aria-hidden="true" loading="lazy" width="72" height="72"
+              <img src={scannerProfileImage(p.image)} alt="" aria-hidden="true" loading="lazy" width="72" height="72"
                 onError={(e) => { const ph = e.currentTarget.parentElement; if (ph) { e.currentTarget.style.display = 'none'; ph.classList.add('ps-passcard-noimg'); ph.dataset.n = '#' + p.num } }} />
               {p.owned && <span className="ps-passcard-check" aria-hidden="true">✓</span>}
             </div>
@@ -742,7 +743,7 @@ function RankEmblem({ mode, tierKey, size = 'sm' }) {
 function PrimeEmblem({ prime, size = 'md' }) {
   if (!prime || !prime.active) return null
   if (prime.emblemUrl) {
-    return <img className={`ps-prime-emblem ps-prime-${size}`} src={prime.emblemUrl} alt="" aria-hidden="true" loading="lazy" />
+    return <img className={`ps-prime-emblem ps-prime-${size}`} src={scannerProfileImage(prime.emblemUrl)} alt="" aria-hidden="true" loading="lazy" />
   }
   const t = prime.tier || {}
   const gid = `pg-${prime.level}`

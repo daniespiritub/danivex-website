@@ -1,4 +1,5 @@
 import { formatNumber } from '../../data/primeScanner'
+import { scannerProfileImage } from '../../utils/scannerImages.js'
 
 const CARD_CHANGE_PHRASES = {
   LEVEL_UP: 'subio de nivel',
@@ -85,7 +86,7 @@ function ShareCard({ player, events }) {
             >
               {player?.avatar ? (
                 <img
-                  src={player.avatar}
+                  src={scannerProfileImage(player.avatar)}
                   alt={player?.username || 'avatar'}
                   loading="lazy"
                   onError={(event) => {

@@ -7,6 +7,7 @@ import { resolveProfile } from './_lib/read-through.js'
 import { envNamespace } from './_lib/env-namespace.js'
 import { buildResponse } from './_lib/normalize.js'
 import { fetchProfileFromProviders } from './_lib/providers/index.js'
+import { isOptedOut, OPTED_OUT_RESPONSE } from './_lib/opt-out.js'
 
 // Persistencia best-effort. NUNCA lanza: un fallo de DB no debe romper una
 // busqueda que ya tuvo exito (provider success + DB failure = el usuario
@@ -75,9 +76,6 @@ const SEED_CACHE = {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end()
@@ -92,6 +90,8 @@ export default async function handler(req, res) {
       message: 'Ingresa un UID de Free Fire (solo numeros).',
     })
   }
+
+  if (isOptedOut(uid)) return res.status(404).json({ ...OPTED_OUT_RESPONSE, uid })
 
   // Validacion de formato: los UID de Free Fire tienen entre 6 y 12 digitos.
   if (uid.length < 6 || uid.length > 12) {

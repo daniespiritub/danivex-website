@@ -20,6 +20,8 @@ import { appendPlayerEvents } from './timeline.js'
 export { stableProfileHash }
 
 const KEY_PREFIX = 'danivex:ffuid:'
+// 30 days by default; renewed each time the profile is looked up again.
+export const PROFILE_RETENTION_SECONDS = Math.max(8 * 24 * 3600, Number(process.env.PROFILE_RETENTION_SECONDS) || 30 * 24 * 3600)
 
 const seedCache = {
   '391832240': {
@@ -269,7 +271,8 @@ async function saveToKv(uid, profile) {
 
   try {
     const value = JSON.stringify(profile)
-    const response = await fetch(`${config.url}/set/${encodeURIComponent(nsKey(KEY_PREFIX + uid))}`, {
+    // Storage limitation (GDPR art. 5(1)(e)): a profile nobody looks up again is deleted after the retention period.
+    const response = await fetch(`${config.url}/set/${encodeURIComponent(nsKey(KEY_PREFIX + uid))}?EX=${PROFILE_RETENTION_SECONDS}`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${config.token}`,

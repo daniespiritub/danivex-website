@@ -1,7 +1,9 @@
 import { lookup } from 'node:dns/promises'
 import { request } from 'node:https'
 import { isIP } from 'node:net'
-import { PROFILE_IMAGE_HOST, PROFILE_IMAGE_NAME } from '../../src/utils/scannerImages.js'
+import { IMAGE_SOURCES } from '../../src/utils/scannerImages.js'
+
+const ALLOWED_HOSTS = new Set(Object.values(IMAGE_SOURCES).map((source) => source.host))
 
 export const IMAGE_MAX_BYTES = 512 * 1024
 export const IMAGE_TIMEOUT_MS = 5000
@@ -19,7 +21,7 @@ export function isPublicIPv4(address) {
 
 export function publicImageLookup(resolve = lookup) {
   return (hostname, options, callback) => {
-    if (hostname !== PROFILE_IMAGE_HOST) return callback(new Error('image_host_denied'))
+    if (!ALLOWED_HOSTS.has(hostname)) return callback(new Error('image_host_denied'))
     // Validate the addresses actually used by the socket, not a separate DNS preflight.
     // IPv6 (including IPv4-mapped addresses) is deliberately not used by this proxy.
     Promise.resolve().then(() => resolve(hostname, { family: 4, all: true })).then((addresses) => {
@@ -41,16 +43,30 @@ export function validatePng(buffer) {
   return width > 0 && height > 0 && width <= 4096 && height <= 4096
 }
 
-export async function fetchProfileImage(name, { transport = request, resolve = lookup, timeoutMs = IMAGE_TIMEOUT_MS } = {}) {
-  if (typeof name !== 'string' || !PROFILE_IMAGE_NAME.test(name)) throw new Error('image_name_denied')
+// Some catalogue icons are WebP files served with a .png name and an image/png type.
+export function isWebp(buffer) {
+  return buffer.length >= 30 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP' &&
+    ['VP8 ', 'VP8L', 'VP8X'].includes(buffer.toString('ascii', 12, 16)) && buffer.readUInt32LE(4) + 8 <= buffer.length + 1
+}
+
+export function imageType(buffer) {
+  if (validatePng(buffer)) return 'image/png'
+  if (isWebp(buffer)) return 'image/webp'
+  return null
+}
+
+export async function fetchProfileImage(name, { kind = 'asset', transport = request, resolve = lookup, timeoutMs = IMAGE_TIMEOUT_MS } = {}) {
+  const source = Object.hasOwn(IMAGE_SOURCES, kind) ? IMAGE_SOURCES[kind] : null
+  if (!source) throw new Error('image_source_denied')
+  if (typeof name !== 'string' || !source.name.test(name)) throw new Error('image_name_denied')
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   let response
   try {
     response = await new Promise((accept, reject) => {
       const req = transport({
-        protocol: 'https:', hostname: PROFILE_IMAGE_HOST, port: 443,
-        path: `/images/itens/${name}`, method: 'GET', agent: false,
+        protocol: 'https:', hostname: source.host, port: 443,
+        path: `${source.path}${name}`, method: 'GET', agent: false,
         lookup: publicImageLookup(resolve), family: 4, signal: controller.signal,
         headers: { Accept: 'image/png', 'Accept-Encoding': 'identity', 'User-Agent': 'DaniVex-Profile-Images/1.0' },
       }, accept)
@@ -59,7 +75,7 @@ export async function fetchProfileImage(name, { transport = request, resolve = l
     })
     // No redirects are followed, including redirects back to the allowlisted host.
     if (response.statusCode !== 200) throw new Error('image_upstream_status')
-    if (String(response.headers['content-type']).split(';')[0].trim().toLowerCase() !== 'image/png') throw new Error('image_type_denied')
+    if (!['image/png', 'image/webp'].includes(String(response.headers['content-type']).split(';')[0].trim().toLowerCase())) throw new Error('image_type_denied')
     if (response.headers['content-encoding'] && response.headers['content-encoding'] !== 'identity') throw new Error('image_encoding_denied')
     const length = response.headers['content-length']
     if (length !== undefined && (!/^\d+$/.test(length) || Number(length) > IMAGE_MAX_BYTES)) throw new Error('image_too_large')
@@ -71,7 +87,7 @@ export async function fetchProfileImage(name, { transport = request, resolve = l
       chunks.push(chunk)
     }
     const body = Buffer.concat(chunks, size)
-    if (!validatePng(body)) throw new Error('image_content_denied')
+    if (!imageType(body)) throw new Error('image_content_denied')
     return body
   } finally {
     clearTimeout(timer)

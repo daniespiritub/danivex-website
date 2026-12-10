@@ -21,6 +21,8 @@ function getRedis() {
   return cachedRedis
 }
 
+export const TIMELINE_RETENTION_SECONDS = 365 * 24 * 3600
+
 function timelineKey(uid) {
   return nsKey(`danivex:ffevents:${uid}`)
 }
@@ -35,6 +37,8 @@ export async function appendPlayerEvents(uid, events, at) {
     const entries = events.map((e) => JSON.stringify({ ...e, at }))
     await redis.lpush(key, ...entries)
     await redis.ltrim(key, 0, MAX_EVENTS - 1)
+    // Storage limitation: the history disappears 12 months after its last change.
+    await redis.expire(key, TIMELINE_RETENTION_SECONDS)
     return { saved: true, count: events.length }
   } catch {
     return { saved: false }

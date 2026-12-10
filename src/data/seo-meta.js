@@ -35,7 +35,10 @@ const guide = (meta, name) => graph(
 )
 
 export const SEO = {
-  privacy: { title: 'Privacidad | DaniVex', description: 'Cómo DaniVex trata los datos del sitio, las cuentas, el Player Scanner y el asistente.', path: '/privacy' },
+  privacy: { title: 'Política de privacidad | DaniVex', description: 'Cómo DaniVex.com trata los datos personales: responsable, finalidades, proveedores, plazos y tus derechos (RGPD).', path: '/privacy' },
+  cookies: { title: 'Política de cookies | DaniVex', description: 'Qué guarda DaniVex.com en tu navegador: solo almacenamiento técnico, sin cookies de análisis ni de publicidad.', path: '/cookies' },
+  terms: { title: 'Términos de uso | DaniVex', description: 'Condiciones de uso de DaniVex.com, del Player Scanner, de las guías de root y de la descarga de DaiD.', path: '/terms' },
+  legal: { title: 'Aviso legal | DaniVex', description: 'Titular de DaniVex.com, alojamiento, marcas y licencias de los componentes de terceros.', path: '/legal' },
   account: { title: 'Tu cuenta | DaniVex', description: 'Gestiona tus favoritos, configuraciones y preferencias de DaniVex.', path: '/account', noindex: true },
   admin: { title: 'Admin | DaniVex', description: 'Panel de administración de la plataforma DaniVex.', path: '/admin', noindex: true },
   home: {
@@ -115,7 +118,10 @@ SEO.samsungRoot.jsonLd['@graph'].push({ '@type': 'FAQPage', mainEntity: samsungR
 export const PRERENDER_ROUTES = [
   { out: 'player-scanner.html', meta: SEO.playerScanner },
   { out: 'daid.html', meta: SEO.daid },
-  { out: 'privacy.html', meta: SEO.privacy },
+  { out: 'privacy.html', meta: SEO.privacy, legal: 'privacy' },
+  { out: 'cookies.html', meta: SEO.cookies, legal: 'cookies' },
+  { out: 'terms.html', meta: SEO.terms, legal: 'terms' },
+  { out: 'legal.html', meta: SEO.legal, legal: 'legal' },
   { out: 'account.html', meta: SEO.account },
   { out: 'admin.html', meta: SEO.admin },
   { out: 'root-redmagic.html', meta: SEO.redmagicRootIndex },

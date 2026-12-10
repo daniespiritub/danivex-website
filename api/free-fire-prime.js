@@ -1,6 +1,7 @@
 import { enforceRateLimit, getClientIp } from './_lib/rate-limit.js'
 import { classifyFetchError, logEvent } from './_lib/log.js'
 import { htmlToText } from './_lib/providers/text-utils.js'
+import { isOptedOut, OPTED_OUT_RESPONSE } from './_lib/opt-out.js'
 
 const REQUEST_TIMEOUT_MS = 3500
 
@@ -27,9 +28,6 @@ const KNOWN_PRIME_CACHE = {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 
   if (req.method === 'OPTIONS') return res.status(204).end()
 
@@ -41,6 +39,8 @@ export default async function handler(req, res) {
       error: 'UID requerido',
     })
   }
+
+  if (isOptedOut(uid)) return res.status(404).json({ ...OPTED_OUT_RESPONSE, uid })
 
   const rl = await enforceRateLimit({ ip: getClientIp(req), endpoint: 'free-fire-prime', uid })
   if (rl.blocked) {
