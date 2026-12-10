@@ -343,7 +343,6 @@ function PlayerScanner() {
               <Detail label="Me gusta" value={formatNumber(player.likes || 0)} />
               <Detail label="Cuenta creada" value={formatDate(player.creationDate)} />
               <Detail label="Antiguedad" value={player.accountAge || 'No disponible'} />
-              <Detail label="Ultimo login" value={formatDate(player.lastLogin)} />
               <Detail label="Version" value={player.gameVersion || 'No disponible'} />
               <Detail label="Pase Booyah" value={player.pass || 'No disponible'} />
               {player.badgeCount && <Detail label="Insignias" value={player.badgeCount} />}
@@ -352,7 +351,6 @@ function PlayerScanner() {
               {player.clanMembers && <Detail label="Miembros clan" value={player.clanMembers} />}
               {player.clanLeader && <Detail label="Lider" value={player.clanLeader} />}
             </div>
-            {player.bio && <div className="ps-bio"><strong>Biografia:</strong> {player.bio}</div>}
             <div className="ps-ai"><strong>Lectura DaniVex AI:</strong> {buildDaniVexAiRead(player, timeline)}</div>
             <p className="source-note">Fuente: {player.lookupProvider}. {player.cacheHit ? 'Servido desde la cache privada de DaniVex.' : 'Consulta nueva.'}</p>
           </section>

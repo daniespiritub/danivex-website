@@ -107,3 +107,17 @@ test('owner identity is complete and the optional VAT line is hidden while empty
   assert.deepEqual(visibleItems(['A', 'IVA {{vatNumber}}'], { vatNumber: '' }), ['A'])
   assert.deepEqual(visibleItems(['A', 'IVA {{vatNumber}}'], { vatNumber: 'IT1' }), ['A', 'IVA {{vatNumber}}'])
 })
+
+test('data minimisation: signature (bio) and last login are never stored or served', async () => {
+  const { buildResponse } = await import('../api/_lib/normalize.js')
+  const { normalizeStoredPlayer } = await import('../api/_lib/player-model.js')
+  const profile = { nickname: 'Test', region: 'US', level: '10', bio: 'ciudad 19 años', lastLogin: '1 dic 2026', provider: 'x' }
+  const served = buildResponse('2196518104', profile, false)
+  assert.equal(served.bio, '')
+  assert.equal(served.lastLogin, '')
+  assert.ok(!JSON.stringify(served).includes('ciudad'))
+  const stored = normalizeStoredPlayer('2196518104', profile)
+  assert.equal(stored.bio, '')
+  assert.equal(stored.lastLogin, null)
+  assert.ok(!JSON.stringify(stored).includes('1 dic 2026'))
+})

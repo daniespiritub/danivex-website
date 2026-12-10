@@ -61,7 +61,8 @@ export async function getPlayerTimeline(uid, limit = MAX_EVENTS) {
           return null
         }
       })
-      .filter(Boolean)
+      // Old signature-change events carried the text of the bio: never shown again.
+      .filter((event) => event && event.type !== 'BIO_CHANGED')
   } catch {
     return []
   }

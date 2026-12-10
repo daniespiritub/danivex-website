@@ -41,7 +41,6 @@ export function detectPlayerEvents(prev, next) {
 
   if (changed('avatar')) events.push(ev('AVATAR_CHANGED', 'avatar', prev.avatar, next.avatar))
   if (changed('banner')) events.push(ev('BANNER_CHANGED', 'banner', prev.banner, next.banner))
-  if (changed('bio')) events.push(ev('BIO_CHANGED', 'bio', prev.bio, next.bio))
   if (changed('primeLevel')) events.push(ev('PRIME_CHANGED', 'primeLevel', prev.primeLevel, next.primeLevel))
   if (changed('region')) events.push(ev('REGION_CHANGED', 'region', prev.region, next.region))
 
