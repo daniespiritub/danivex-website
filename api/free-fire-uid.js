@@ -32,49 +32,6 @@ async function persistProfile(uid, response) {
   }
 }
 
-const SEED_CACHE = {
-  '391832240': {
-    uid: '391832240',
-    nickname: 'MashメAlan',
-    region: 'SAC',
-    creationDate: '13 de septiembre de 2018 às 21:35:27',
-    lastLogin: '18 de mayo de 2026 às 19:24:35',
-    level: '82',
-    exp: '8.512.274',
-    likes: 15872,
-    gameVersion: 'OB53',
-    pass: 'NV.52 (Não Pago)',
-    clan: '-',
-    clanId: '',
-    clanLevel: '',
-    clanMembers: '',
-    bio: 'TIKTOK : MASH PRN!',
-    skinStatus: 'Error al cargar skin',
-    provider: 'DaniVex Fast Cache',
-    sourceUrl: 'https://www.freefiremania.com.br/cuenta/391832240.html',
-  },
-  '3430570705': {
-    uid: '3430570705',
-    nickname: '+56 fortuna',
-    region: 'SAC',
-    creationDate: '30 de junio de 2021 às 20:29:16',
-    lastLogin: '18 de mayo de 2026 às 21:11:49',
-    level: '78',
-    exp: '3.776.430',
-    likes: 12775,
-    gameVersion: 'OB53',
-    pass: 'NV.04 (Não Pago)',
-    clan: '6.SENFASIS',
-    clanId: '2064548150',
-    clanLevel: '6',
-    clanMembers: '17',
-    bio: 'xile stgo 19',
-    skinStatus: 'Mostrar skin del jugador',
-    provider: 'DaniVex Fast Cache',
-    sourceUrl: 'https://www.freefiremania.com.br/cuenta/3430570705.html',
-  },
-}
-
 export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') {
@@ -118,13 +75,6 @@ export default async function handler(req, res) {
       ok: false, uid, error: 'rate_limited', scope: 'ip', retryAfter: ipRl.retryAfter || 60,
       message: 'Demasiadas consultas seguidas. Espera unos segundos e intenta de nuevo.',
     })
-  }
-
-  // Seed cache hardcodeado (2 UIDs): respuesta instantanea, sin proveedor.
-  const seed = SEED_CACHE[uid]
-  if (seed) {
-    logEvent('ff_uid_lookup', { uid, outcome: 'success', servedFrom: 'seed_cache', fallback: false })
-    return res.status(200).json(withCache(buildResponse(uid, seed, true), { hit: true, state: 'fresh' }))
   }
 
   const testOpts = readTestOverrides(req)

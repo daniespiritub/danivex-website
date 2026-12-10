@@ -17,16 +17,6 @@ const PRIME_REQUIREMENTS = {
   8: 200000,
 }
 
-const KNOWN_PRIME_CACHE = {
-  '279180537': {
-    nickname: 'Árita FF ★',
-    primeLevelNumber: 8,
-    diamonds: 200000,
-    sourceUrl: 'https://freefirejornal.com/es/descubre-tu-nivel-prime-en-free-fire-y-cuantos-diamantes-has-comprado/',
-    rawResult: 'Resultado confirmado visualmente en FreeFireJornal: Prime 8, mas de 200.000 diamantes.',
-  },
-}
-
 export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -54,13 +44,6 @@ export default async function handler(req, res) {
       retryAfter: rl.retryAfter || 60,
       message: 'Demasiadas consultas seguidas. Espera unos segundos e intenta de nuevo.',
     })
-  }
-
-  const cached = KNOWN_PRIME_CACHE[uid]
-
-  if (cached) {
-    logEvent('ff_prime_lookup', { uid, outcome: 'confirmed', provider: 'known_prime_cache', cache: 'hit' })
-    return res.status(200).json(buildPrimeResponse(uid, cached))
   }
 
   const start = Date.now()
