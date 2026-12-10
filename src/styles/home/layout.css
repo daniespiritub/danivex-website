@@ -64,6 +64,14 @@
 .daid-install li { counter-increment: daid-step; position: relative; padding: 18px 18px 18px 56px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); font-size: 12px; line-height: 1.7; color: var(--text-muted); }
 .daid-install li::before { content: counter(daid-step); position: absolute; left: 18px; top: 18px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft-strong); color: var(--accent-strong); font-size: 12px; font-weight: 700; }
 .daid-credits { margin-top: 18px; font-size: 11px; line-height: 1.7; color: var(--text-muted); }
+.daid-hash { margin-top: 18px; max-width: 720px; }
+.daid-hash-label { font-size: 12px; font-weight: 600; color: var(--text); }
+.daid-hash-row { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; }
+.daid-hash-row code { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; user-select: all; }
+.daid-hash-copy { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; min-height: 44px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color 160ms ease, color 160ms ease; }
+.daid-hash-copy:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+.daid-hash-copy:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.daid-hash-hint { margin-top: 8px; font-size: 11px; line-height: 1.7; color: var(--text-muted); }
 .community-section { background: var(--surface-sunken); border-block: 1px solid var(--border); }
 .community-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 96px; align-items: center; }
 .community-inner .section-heading { display: block; margin: 0; }
