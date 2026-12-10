@@ -12,10 +12,10 @@
   - pec / rea: only if a company/registered business exists.
 */
 export const LEGAL_IDENTITY = Object.freeze({
-  controllerName: '',
-  city: '',
+  controllerName: 'Daniel Espiritu',
+  city: 'Firenze',
   country: 'Italia',
-  email: '',
+  email: 'judaesbravo5@gmail.com',
   vatNumber: '',
   pec: '',
   rea: '',

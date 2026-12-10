@@ -94,3 +94,16 @@ test('legal documents: every placeholder is known, both languages have the same 
   assert.deepEqual(fillParts('A {{email}}', 'en', { email: 'x@y.z' }), ['A ', 'x@y.z'])
   assert.deepEqual(missingIdentityFields({ controllerName: 'A', city: 'B', country: 'C', email: '' }), ['email'])
 })
+
+test('owner identity is complete and the optional VAT line is hidden while empty', async () => {
+  const { missingIdentityFields, LEGAL_IDENTITY } = await import('../src/legal/identity.js')
+  const { legalDocHtml, visibleItems } = await import('../src/legal/render.js')
+  assert.deepEqual(missingIdentityFields(), [])
+  for (const id of ['privacy', 'cookies', 'terms', 'legal']) for (const lang of ['es', 'en']) {
+    const html = legalDocHtml(id, lang)
+    assert.ok(!html.includes('legal-missing'), `${id}/${lang}`)
+  }
+  assert.ok(legalDocHtml('legal', 'es').includes(LEGAL_IDENTITY.controllerName))
+  assert.deepEqual(visibleItems(['A', 'IVA {{vatNumber}}'], { vatNumber: '' }), ['A'])
+  assert.deepEqual(visibleItems(['A', 'IVA {{vatNumber}}'], { vatNumber: 'IT1' }), ['A', 'IVA {{vatNumber}}'])
+})

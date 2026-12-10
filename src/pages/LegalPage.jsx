@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import SiteNav from '../components/SiteNav.jsx'
 import LegalFooter from '../legal/LegalFooter.jsx'
 import { LEGAL_DOCS, LEGAL_ROUTES } from '../legal/documents.js'
-import { docLanguage, fillParts, formatUpdated } from '../legal/render.js'
+import { docLanguage, fillParts, formatUpdated, visibleItems } from '../legal/render.js'
 import { preferredLanguage } from '../legal/language.js'
 import '../legal/legal.css'
 
@@ -13,7 +13,7 @@ function Inline({ text, lang }) {
 
 function Block({ item, lang }) {
   if (typeof item === 'string') return <p><Inline text={item} lang={lang} /></p>
-  if (item.list) return <ul>{item.list.map((li) => <li key={li}><Inline text={li} lang={lang} /></li>)}</ul>
+  if (item.list) return <ul>{visibleItems(item.list).map((li) => <li key={li}><Inline text={li} lang={lang} /></li>)}</ul>
   if (item.table) {
     return (
       <div className="legal-table-wrap">

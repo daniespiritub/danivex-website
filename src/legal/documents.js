@@ -18,6 +18,9 @@ export const PLACEHOLDER_LABELS = {
   vatNumber: { es: 'partita IVA, solo si existe', en: 'VAT number, only if one exists' },
 }
 
+// Fields that are shown only when they exist (never as a pending marker).
+export const OPTIONAL_FIELDS = ['vatNumber']
+
 export const LEGAL_ROUTES = {
   privacy: '/privacy',
   cookies: '/cookies',

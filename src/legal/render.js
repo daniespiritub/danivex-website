@@ -1,6 +1,6 @@
 // Shared helpers for legal documents (pure, used by React and by the build prerender).
 import { LEGAL_IDENTITY, LEGAL_UPDATED } from './identity.js'
-import { LEGAL_DOCS, PLACEHOLDER_LABELS } from './documents.js'
+import { LEGAL_DOCS, OPTIONAL_FIELDS, PLACEHOLDER_LABELS } from './documents.js'
 
 export function docLanguage(language) {
   return language === 'en' ? 'en' : 'es'
@@ -18,6 +18,11 @@ export function fillParts(text, lang, identity = LEGAL_IDENTITY) {
   })
 }
 
+// Drops list lines that only make sense when an optional field (e.g. VAT number) exists.
+export function visibleItems(list, identity = LEGAL_IDENTITY) {
+  return list.filter((item) => !OPTIONAL_FIELDS.some((key) => item.includes(`{{${key}}}`) && !String(identity[key] || '').trim()))
+}
+
 export function formatUpdated(lang) {
   const date = new Date(`${LEGAL_UPDATED}T12:00:00Z`)
   return date.toLocaleDateString(lang === 'en' ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -33,7 +38,7 @@ export function legalDocHtml(id, language = 'es') {
   const doc = LEGAL_DOCS[id][lang]
   const block = (item) => {
     if (typeof item === 'string') return `<p>${inline(item, lang)}</p>`
-    if (item.list) return `<ul>${item.list.map((li) => `<li>${inline(li, lang)}</li>`).join('')}</ul>`
+    if (item.list) return `<ul>${visibleItems(item.list).map((li) => `<li>${inline(li, lang)}</li>`).join('')}</ul>`
     if (item.table) return `<div class="legal-table-wrap"><table><thead><tr>${item.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
       item.table.rows.map((row) => `<tr>${row.map((cell, i) => `<td data-label="${esc(item.table.head[i])}">${inline(cell, lang)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
     return ''
