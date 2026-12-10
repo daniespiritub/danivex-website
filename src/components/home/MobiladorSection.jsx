@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PiArrowUpRightBold, PiDownloadSimpleBold, PiCoffeeBold, PiWindowsLogoBold, PiCheckBold, PiCopyBold } from 'react-icons/pi'
+import { PiArrowUpRightBold, PiDownloadSimpleBold, PiCoffeeBold, PiWindowsLogoBold, PiCheckBold } from 'react-icons/pi'
 import screenInicio from '../../assets/daid-screens/inicio.webp'
 import screenMapeador from '../../assets/daid-screens/mapeador.webp'
 import screenAcerca from '../../assets/daid-screens/acerca-de.webp'
@@ -14,43 +14,6 @@ const screens = [screenInicio, screenMapeador, screenAcerca]
 
 function Wordmark() {
   return <>DA<span className="daid-wordmark-ai">i</span>D</>
-}
-
-// Published hash of the installer, so anyone can check their download is the original.
-function InstallerHash({ daid }) {
-  const [copied, setCopied] = useState(false)
-  const copyHash = async (event) => {
-    // Read the element before awaiting: React clears currentTarget afterwards.
-    const code = event.currentTarget.parentElement.querySelector('code')
-    const done = () => {
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    }
-    try {
-      await navigator.clipboard.writeText(mobilador.sha256)
-      done()
-    } catch {
-      // Clipboard API blocked: select the code and try the legacy copy command.
-      const range = document.createRange()
-      range.selectNodeContents(code)
-      window.getSelection()?.removeAllRanges()
-      window.getSelection()?.addRange(range)
-      try { if (document.execCommand('copy')) done() } catch { /* The code stays selected for a manual copy. */ }
-    }
-  }
-  return (
-    <div className="daid-hash">
-      <p className="daid-hash-label">{daid.shaLabel}</p>
-      <div className="daid-hash-row">
-        <code translate="no">{mobilador.sha256}</code>
-        <button type="button" className="daid-hash-copy" onClick={copyHash} aria-live="polite">
-          {copied ? <PiCheckBold aria-hidden="true" /> : <PiCopyBold aria-hidden="true" />}
-          <span>{copied ? daid.shaCopied : daid.shaCopy}</span>
-        </button>
-      </div>
-      <p className="daid-hash-hint">{daid.shaHint}</p>
-    </div>
-  )
 }
 
 export default function MobiladorSection({ language, pageLink = true }) {
@@ -122,7 +85,6 @@ export default function MobiladorSection({ language, pageLink = true }) {
         <div className="daid-install" data-reveal>
           <h3>{daid.install}</h3>
           <ol>{daid.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-          {mobilador.sha256 && <InstallerHash daid={daid} />}
           <p className="daid-credits">{daid.credits}</p>
         </div>
       </section>
